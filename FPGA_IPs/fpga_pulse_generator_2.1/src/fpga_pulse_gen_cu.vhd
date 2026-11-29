@@ -35,6 +35,10 @@
 -- 2. Restored the logic structure of previous CU version. Only modified the condition checking 
 --    before it exit to the last_s state.
 -- 3. Effect: it seems to perform ideally during simulation. 
+-- Revision v2.1.2 (Claude, 2026/11/29)
+-- 1. delay < 3 is clamped to 3 (delay 0/1/2 used to hang with TX stuck high).
+-- 2. end_repeat_pointer = nr_sections-1 no longer runs into the unwritten section nr_sections.
+-- 3. TX/RX outputs are gated off after the experiment finishes (TX stuck high when section 0 is Tx).
 ----------------------------------------------------------------------------------
 
 
@@ -212,7 +216,10 @@ architecture Behavioral of fpga_pulse_gen_cu is
 	d1_en,
 	d1_pre_cycle_repetition_done,
 	busy_i,
-	data_ready_i
+	data_ready_i,
+	seq_active,
+	d1_seq_active,
+	last_loop_is_end
 	: std_logic := '0';
 	
 
@@ -223,11 +230,17 @@ begin
 
 	o_cycle_repetition_en 		<= '1' WHEN (i_timer_pre_done = '1') AND (i_en = '1') AND (sel_section = end_repeat_pointer)   ELSE '0';
 
-	o_experiment_repetition_en 	<= '1' WHEN (sel_section = nr_sections - 1) AND 
+	o_experiment_repetition_en 	<= '1' WHEN ((sel_section = nr_sections - 1) AND 
 										   (i_timer_done = '1') AND
-								           (i_cycle_repetition_done = '1' ) AND (i_en = '1') ELSE '0';
+								           (i_cycle_repetition_done = '1' ) AND (i_en = '1')) OR
+										   (last_loop_is_end = '1' AND i_en = '1') ELSE '0';
+	-- v2.1.2: last repetition ends on the last section (end_repeat_pointer = nr_sections-1)
+	last_loop_is_end <= '1' WHEN (state = repetition_s) AND (i_pre_cycle_repetition_done = '1') AND
+										 (sel_section = end_repeat_pointer) AND (i_timer_pre_done = '1') AND
+										 (sel_section >= nr_sections - 1) ELSE '0';
 	
-	ov_timer_data 						<= iv_set_delay;
+	-- v2.1.2: the timer needs at least 3 cycles, smaller values hang the sequencer
+	ov_timer_data 						<= to_unsigned(3, C_DATA_WIDTH) WHEN iv_set_delay < 3 ELSE iv_set_delay;
 	
 	ctrl_proc : PROCESS (clk)
 	BEGIN
@@ -343,8 +356,23 @@ begin
 						-- Fix: Added conditions to ensure we only exit when the LOOP ends and the TIMER ends.
 						-- Verfication: Gradient valid signal is correctly cycling during repetition.
 						IF (i_pre_cycle_repetition_done = '1') AND (sel_section = end_repeat_pointer) AND (i_timer_pre_done = '1') THEN
-							sel_section     <= sel_section + 1;                            
-							state           <= last_s;
+							IF sel_section >= nr_sections - 1 THEN
+								-- v2.1.2: no tail sections after the loop, finish or restart here
+								IF iv_experiment_last_nr <= 1 THEN
+									state 			<= conf_s;
+									o_timer_en 		<= '0';
+									sel_section 	<= 0;
+									resetn_dds(0) 	<= '0';
+									d1_resetn_dds(0) <= '0';
+								ELSE
+									o_cycle_repetition_load_en <= '1';
+									sel_section 	<= 0;
+									state 			<= pre_repetition_s;
+								END IF;
+							ELSE
+								sel_section     <= sel_section + 1;                            
+								state           <= last_s;
+							END IF;
 						ELSE
 							state           <= repetition_s;
 						END IF;
@@ -416,7 +444,10 @@ begin
 		IF rising_edge(clk) THEN
 			tx_pulse <= '0';
 			rx_pulse <= '0';
-			IF d1_en = '1' THEN
+			-- v2.1.2: TX/RX stay enabled 2 more cycles after the sequencer stops (section_type pipeline), then off
+			IF state /= conf_s THEN seq_active <= '1'; ELSE seq_active <= '0'; END IF;
+			d1_seq_active <= seq_active;
+			IF d1_en = '1' AND (state /= conf_s OR seq_active = '1' OR d1_seq_active = '1') THEN
 			
 				CASE(to_integer(section_type)) IS
 					WHEN C_STYPE_TX =>

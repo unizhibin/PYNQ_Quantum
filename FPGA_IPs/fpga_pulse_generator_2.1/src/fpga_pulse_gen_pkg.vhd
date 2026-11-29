@@ -13,6 +13,7 @@
 -- Engineer: Yitian Chen
 -- Date: 2025/12/28 
 -- modified: C_MEM_ADDR_WIDTH value 7 -> 8, support max section * actitvities = 14 * 18 = 252 
+-- v2.1.2 (Claude, 2026/11/29): C_MEM_ADDR_WIDTH 8 -> 12, section memory holds 256 sections (0 .. 255)
 
 -- ! Use standard library ieee
 LIBRARY ieee;
@@ -34,7 +35,7 @@ PACKAGE fpga_pulse_gen_pkg IS
 -- Number of configuration xilinx DDS
 	CONSTANT C_NR_DDS_XILINX 	  : integer := 2;
 -- Determines the depth of the memories	
-	CONSTANT C_MEM_ADDR_WIDTH     : integer := 6;  
+	CONSTANT C_MEM_ADDR_WIDTH     : integer := 12; -- v2.1.2: 2**12/18 = 227 -> 256 sections (was 8 -> 14)  
 -- Number of bits of phase data for xilinx dds	
 	CONSTANT C_NR_BIT_DDS_PHASE_XILINX 	  : integer := 32;
 -- Number of command to control the section

@@ -172,10 +172,13 @@ architecture Behavioral of fpga_pulse_gen is
 	set_gradient_x_sweep_offset_i,
 	set_gradient_y_sweep_offset_i,
 	set_gradient_z_sweep_offset_i,
-	set_gradient_sweep_i
+	set_gradient_sweep_i,
+	cycle_repetition_number_i
 	:unsigned (C_DATA_WIDTH - 1 DOWNTO 0):= (others => '0');	
 	
 begin
+-- v2.1.2: cycle_repetition_number = 0 used to loop forever, treat it as 1
+	cycle_repetition_number_i <= to_unsigned(1, C_DATA_WIDTH) WHEN iv_set_cycle_repetition_number = 0 ELSE iv_set_cycle_repetition_number;
 
 -- central processing unit
 	inst_control_unit_inst: ENTITY work.fpga_pulse_gen_cu(Behavioral)
@@ -270,7 +273,7 @@ inst_fpga_pulse_cycle_repetition_counter: ENTITY work.fpga_pulse_counter(Behavio
 		i_counter_en						=> cycle_repetition_en_i,
 		i_counter_load_en					=> cycle_repetition_load_en_i,
 		ov_counter_data						=> counter_data_repetition_i,
-		iv_counter_data						=> iv_set_cycle_repetition_number,
+		iv_counter_data						=> cycle_repetition_number_i, -- v2.1.2: 0 is treated as 1
 		o_pre_counter_done					=> pre_cycle_repetition_done_i,
 		o_counter_done						=> cycle_repetition_done_i
 	);

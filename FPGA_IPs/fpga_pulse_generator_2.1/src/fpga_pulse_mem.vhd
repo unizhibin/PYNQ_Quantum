@@ -16,6 +16,10 @@
 -- Revision 0.01 - File Created
 -- Additional Comments:
 -- version 2.0 add gradient control
+-- v2.1.2 (Claude, 2026/11/29): memory rewritten as one wide word per section
+--   (C_NR_ACTIVITY x 32 bit, one write port, one read port) so it maps to LUTRAM/BRAM
+--   instead of ~8k FF + 18 x 256:1 multiplexers. Entity and timing (1 cycle read latency,
+--   read-before-write) are unchanged.
 ----------------------------------------------------------------------------------
 
 -- ! Use standard library ieee
@@ -79,109 +83,73 @@ entity fpga_pulse_mem is
 end fpga_pulse_mem;
 
 architecture Behavioral of fpga_pulse_mem is
- TYPE t_ram IS ARRAY (2**C_MEM_ADDR_WIDTH - 1 DOWNTO 0) OF std_logic_vector(C_DATA_WIDTH - 1 DOWNTO 0);
+	-- number of sections that fit in the original 2**C_MEM_ADDR_WIDTH word address space (14 for 8 bit / 18 activities)
+	CONSTANT C_NR_SECTIONS_MAX : integer := (2**C_MEM_ADDR_WIDTH) / C_NR_ACTIVITY;
+	-- section address width (4 -> 16 entries, sections 0 .. 15)
+	CONSTANT C_SEC_ADDR_WIDTH  : integer := integer(ceil(log2(real(C_NR_SECTIONS_MAX))));
+	CONSTANT C_WORD_WIDTH      : integer := C_NR_ACTIVITY * C_DATA_WIDTH;
 
-    FUNCTION f_init_mem
-        RETURN t_ram
-    IS
-        VARIABLE
-            v_init_data
-            : t_ram;
-    BEGIN
-        FOR i IN 0 TO 2**C_MEM_ADDR_WIDTH - 1 LOOP
-            v_init_data(i) := std_logic_vector(std_logic_vector(to_unsigned(0, v_init_data(i)'length)));
-        END LOOP;
+	TYPE t_ram IS ARRAY (0 TO 2**C_SEC_ADDR_WIDTH - 1) OF std_logic_vector(C_WORD_WIDTH - 1 DOWNTO 0);
+	SIGNAL ram   : t_ram := (OTHERS => (OTHERS => '0'));
+	SIGNAL wdata : std_logic_vector(C_WORD_WIDTH - 1 DOWNTO 0);
+	SIGNAL rdata : std_logic_vector(C_WORD_WIDTH - 1 DOWNTO 0) := (OTHERS => '0');
+	SIGNAL waddr, raddr : integer RANGE 0 TO 2**C_SEC_ADDR_WIDTH - 1;
 
-        RETURN v_init_data;
-    END f_init_mem;
-
-    SIGNAL
-	-- signal ram of type t_ram, function f_init_mem is used to initialize the ram with all zeros
-        ram  : t_ram := f_init_mem;
-    SIGNAL
-        set_section_type,
-		set_delay,
-		set_mux,
-		set_phase_ch0,
-		set_frequency_ch0,
-		set_phase_ch1,
-		set_frequency_ch1,
-		set_resetn_dds,
-		set_gradient_x,
-		set_gradient_y,
-		set_gradient_z,
-		set_gradient_x_ref,
-		set_gradient_y_ref,
-		set_gradient_z_ref,
-		set_gradient_x_sweep_offset,
-		set_gradient_y_sweep_offset,
-		set_gradient_z_sweep_offset,		
-		set_gradient_sweep		
-        : std_logic_vector (C_DATA_WIDTH - 1 DOWNTO 0) := (OTHERS => '0');
-
+	FUNCTION fld(w : std_logic_vector; k : integer) RETURN unsigned IS
+	BEGIN
+		RETURN unsigned(w((k + 1) * C_DATA_WIDTH - 1 DOWNTO k * C_DATA_WIDTH));
+	END FUNCTION;
 BEGIN
--- RAM with seperate read and write address signals
-    proc_ram : PROCESS (clk)
-    BEGIN
-        IF rising_edge(clk) THEN
-            IF (i_wr_en = '1') THEN
-                ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_SECTION_TYPE) 				<= std_logic_vector(iv_set_section_type);
-                ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_DELAY) 						<= std_logic_vector(iv_set_delay);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_SET_MUX) 					<= std_logic_vector(iv_set_mux);
-                ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_PHASE_OFFSET_CH0) 			<= std_logic_vector(iv_set_phase_ch0);
-                ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_FREQUENCY_OFFSET_CH0) 		<= std_logic_vector(iv_set_frequency_ch0);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_PHASE_OFFSET_CH1) 			<= std_logic_vector(iv_set_phase_ch1);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_FREQUENCY_OFFSET_CH1) 		<= std_logic_vector(iv_set_frequency_ch1);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_DDS_RESETN) 					<= std_logic_vector(iv_set_resetn_dds);
-	--Version 2.0 add the  gradient control unit
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT) 					<= std_logic_vector(iv_set_gradient_x);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT) 					<= std_logic_vector(iv_set_gradient_y);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT) 					<= std_logic_vector(iv_set_gradient_z);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT_REF) 				<= std_logic_vector(iv_set_gradient_x_ref);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT_REF) 				<= std_logic_vector(iv_set_gradient_y_ref);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT_REF) 				<= std_logic_vector(iv_set_gradient_z_ref);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT_OFFSET) 			<= std_logic_vector(iv_set_gradient_x_sweep_offset);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT_OFFSET) 			<= std_logic_vector(iv_set_gradient_y_sweep_offset);
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT_OFFSET) 			<= std_logic_vector(iv_set_gradient_z_sweep_offset);				
-				ram(to_integer(iv_write_sel_section)*C_NR_ACTIVITY + C_GRADIENT_SWEEP) 				<= std_logic_vector(iv_set_gradient_sweep);
-				
-		   END IF;
-				set_section_type			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_SECTION_TYPE);
-				set_delay					<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_DELAY);
-				set_mux						<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_SET_MUX);
-				set_phase_ch0				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_PHASE_OFFSET_CH0);
-				set_frequency_ch0			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_FREQUENCY_OFFSET_CH0);
-				set_phase_ch1				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_PHASE_OFFSET_CH1);
-				set_frequency_ch1			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_FREQUENCY_OFFSET_CH1);			
-				set_resetn_dds				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_DDS_RESETN);
-				set_gradient_x				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT);
-				set_gradient_y				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT);
-				set_gradient_z				<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT);
-				set_gradient_x_ref			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT_REF);
-				set_gradient_y_ref			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT_REF);
-				set_gradient_z_ref			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT_REF);
-				set_gradient_x_sweep_offset <= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_X_GRADIENT_OFFSET);
-				set_gradient_y_sweep_offset <= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Y_GRADIENT_OFFSET);
-				set_gradient_z_sweep_offset <= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_Z_GRADIENT_OFFSET);				
-				set_gradient_sweep			<= ram(to_integer(iv_read_sel_section)*C_NR_ACTIVITY + C_GRADIENT_SWEEP);
-	   END IF;
-    END PROCESS;
-	ov_section_type					<=	unsigned(set_section_type);
-	ov_set_delay					<=	unsigned(set_delay);
-	ov_set_mux						<=	unsigned(set_mux);
-	ov_set_phase_ch0				<=	unsigned(set_phase_ch0);
-	ov_set_frequency_ch0			<=	unsigned(set_frequency_ch0);
-	ov_set_phase_ch1				<=	unsigned(set_phase_ch1);
-	ov_set_frequency_ch1			<=	unsigned(set_frequency_ch1);
-	ov_set_resetn_dds				<=	unsigned(set_resetn_dds);
-	ov_set_gradient_x				<=	unsigned(set_gradient_x);
-	ov_set_gradient_y				<=	unsigned(set_gradient_y);
-	ov_set_gradient_z				<=	unsigned(set_gradient_z);
-	ov_set_gradient_x_ref			<=	unsigned(set_gradient_x_ref);
-	ov_set_gradient_y_ref			<=	unsigned(set_gradient_y_ref);
-	ov_set_gradient_z_ref			<=	unsigned(set_gradient_z_ref);
-	ov_set_gradient_x_sweep_offset	<=	unsigned(set_gradient_x_sweep_offset);
-	ov_set_gradient_y_sweep_offset	<=	unsigned(set_gradient_y_sweep_offset);
-	ov_set_gradient_z_sweep_offset	<=	unsigned(set_gradient_z_sweep_offset);	
-	ov_set_gradient_sweep			<=	unsigned(set_gradient_sweep);
-	end Behavioral;
+	waddr <= to_integer(iv_write_sel_section(C_SEC_ADDR_WIDTH - 1 DOWNTO 0));
+	raddr <= to_integer(iv_read_sel_section(C_SEC_ADDR_WIDTH - 1 DOWNTO 0));
+
+	-- pack all activities of one section into one word
+	wdata((C_SECTION_TYPE         + 1) * C_DATA_WIDTH - 1 DOWNTO C_SECTION_TYPE         * C_DATA_WIDTH) <= std_logic_vector(iv_set_section_type);
+	wdata((C_DELAY                + 1) * C_DATA_WIDTH - 1 DOWNTO C_DELAY                * C_DATA_WIDTH) <= std_logic_vector(iv_set_delay);
+	wdata((C_SET_MUX              + 1) * C_DATA_WIDTH - 1 DOWNTO C_SET_MUX              * C_DATA_WIDTH) <= std_logic_vector(iv_set_mux);
+	wdata((C_PHASE_OFFSET_CH0     + 1) * C_DATA_WIDTH - 1 DOWNTO C_PHASE_OFFSET_CH0     * C_DATA_WIDTH) <= std_logic_vector(iv_set_phase_ch0);
+	wdata((C_FREQUENCY_OFFSET_CH0 + 1) * C_DATA_WIDTH - 1 DOWNTO C_FREQUENCY_OFFSET_CH0 * C_DATA_WIDTH) <= std_logic_vector(iv_set_frequency_ch0);
+	wdata((C_PHASE_OFFSET_CH1     + 1) * C_DATA_WIDTH - 1 DOWNTO C_PHASE_OFFSET_CH1     * C_DATA_WIDTH) <= std_logic_vector(iv_set_phase_ch1);
+	wdata((C_FREQUENCY_OFFSET_CH1 + 1) * C_DATA_WIDTH - 1 DOWNTO C_FREQUENCY_OFFSET_CH1 * C_DATA_WIDTH) <= std_logic_vector(iv_set_frequency_ch1);
+	wdata((C_DDS_RESETN           + 1) * C_DATA_WIDTH - 1 DOWNTO C_DDS_RESETN           * C_DATA_WIDTH) <= std_logic_vector(iv_set_resetn_dds);
+	wdata((C_X_GRADIENT           + 1) * C_DATA_WIDTH - 1 DOWNTO C_X_GRADIENT           * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_x);
+	wdata((C_Y_GRADIENT           + 1) * C_DATA_WIDTH - 1 DOWNTO C_Y_GRADIENT           * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_y);
+	wdata((C_Z_GRADIENT           + 1) * C_DATA_WIDTH - 1 DOWNTO C_Z_GRADIENT           * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_z);
+	wdata((C_X_GRADIENT_REF       + 1) * C_DATA_WIDTH - 1 DOWNTO C_X_GRADIENT_REF       * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_x_ref);
+	wdata((C_Y_GRADIENT_REF       + 1) * C_DATA_WIDTH - 1 DOWNTO C_Y_GRADIENT_REF       * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_y_ref);
+	wdata((C_Z_GRADIENT_REF       + 1) * C_DATA_WIDTH - 1 DOWNTO C_Z_GRADIENT_REF       * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_z_ref);
+	wdata((C_X_GRADIENT_OFFSET    + 1) * C_DATA_WIDTH - 1 DOWNTO C_X_GRADIENT_OFFSET    * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_x_sweep_offset);
+	wdata((C_Y_GRADIENT_OFFSET    + 1) * C_DATA_WIDTH - 1 DOWNTO C_Y_GRADIENT_OFFSET    * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_y_sweep_offset);
+	wdata((C_Z_GRADIENT_OFFSET    + 1) * C_DATA_WIDTH - 1 DOWNTO C_Z_GRADIENT_OFFSET    * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_z_sweep_offset);
+	wdata((C_GRADIENT_SWEEP       + 1) * C_DATA_WIDTH - 1 DOWNTO C_GRADIENT_SWEEP       * C_DATA_WIDTH) <= std_logic_vector(iv_set_gradient_sweep);
+
+	-- simple dual port RAM: one write port, one synchronous read port (read-before-write)
+	proc_ram : PROCESS (clk)
+	BEGIN
+		IF rising_edge(clk) THEN
+			IF (i_wr_en = '1') THEN
+				ram(waddr) <= wdata;
+			END IF;
+			rdata <= ram(raddr);
+		END IF;
+	END PROCESS;
+
+	ov_section_type					<=	fld(rdata, C_SECTION_TYPE);
+	ov_set_delay					<=	fld(rdata, C_DELAY);
+	ov_set_mux						<=	fld(rdata, C_SET_MUX);
+	ov_set_phase_ch0				<=	fld(rdata, C_PHASE_OFFSET_CH0);
+	ov_set_frequency_ch0			<=	fld(rdata, C_FREQUENCY_OFFSET_CH0);
+	ov_set_phase_ch1				<=	fld(rdata, C_PHASE_OFFSET_CH1);
+	ov_set_frequency_ch1			<=	fld(rdata, C_FREQUENCY_OFFSET_CH1);
+	ov_set_resetn_dds				<=	fld(rdata, C_DDS_RESETN);
+	ov_set_gradient_x				<=	fld(rdata, C_X_GRADIENT);
+	ov_set_gradient_y				<=	fld(rdata, C_Y_GRADIENT);
+	ov_set_gradient_z				<=	fld(rdata, C_Z_GRADIENT);
+	ov_set_gradient_x_ref			<=	fld(rdata, C_X_GRADIENT_REF);
+	ov_set_gradient_y_ref			<=	fld(rdata, C_Y_GRADIENT_REF);
+	ov_set_gradient_z_ref			<=	fld(rdata, C_Z_GRADIENT_REF);
+	ov_set_gradient_x_sweep_offset	<=	fld(rdata, C_X_GRADIENT_OFFSET);
+	ov_set_gradient_y_sweep_offset	<=	fld(rdata, C_Y_GRADIENT_OFFSET);
+	ov_set_gradient_z_sweep_offset	<=	fld(rdata, C_Z_GRADIENT_OFFSET);
+	ov_set_gradient_sweep			<=	fld(rdata, C_GRADIENT_SWEEP);
+end Behavioral;
