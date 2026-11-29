@@ -1,3 +1,6 @@
+LLM in PYNQ.remote help design sequence control.
+
+
 # Portable Quantum Experimental System Based on the PYNQ Platform
 
 ## Project Structure
