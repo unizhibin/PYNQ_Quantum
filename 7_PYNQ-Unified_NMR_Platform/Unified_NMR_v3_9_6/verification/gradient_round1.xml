@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="28" time="4.434" timestamp="2026-11-17T01:35:20.294421+01:00" hostname="iis-pc219"><testcase classname="tests.test_gradient_preview" name="test_physical_sign_reference_swing_and_zero_initialization" time="0.001" /><testcase classname="tests.test_gradient_preview" name="test_connected_vertical_transitions_and_no_raw_dac_hover" time="0.738" /><testcase classname="tests.test_gradient_preview" name="test_display_limit_is_explicit_and_never_breaks_the_trace" time="0.056" /><testcase classname="tests.test_gradient_preview" name="test_five_microseconds_applies_to_updates_not_static_rf_sections" time="0.001" /><testcase classname="tests.test_gradient_preview" name="test_reference_only_update_and_repeat_edges_are_checked" time="0.001" /><testcase classname="tests.test_gradient_preview" name="test_initial_section_is_a_generator_convention_not_a_hard_validation" time="0.007" /><testcase classname="tests.test_gradient_preview" name="test_matplotlib_and_plotly_use_the_same_three_axis_normalization" time="0.391" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_acquisition_metadata_matches_programmed_ram" time="0.010" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_acquisition_rejects_stale_object_before_dma" time="0.003" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_all_bundled_sequences_and_builders" time="0.435" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_complete_records_exact_scaling_and_commit_order" time="0.002" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_duplicate_json_keys_rejected" time="0.001" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_gui_json_file_and_quick_config_paths" time="0.428" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_hwh_pair_and_manifest" time="0.071" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_inactive_legacy_migration_preserves_words" time="0.008" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_invalid_input_never_writes_hardware" time="0.004" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_later_full_program_invalidates_old_object" time="0.003" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_minimum_and_phase_wrap" time="0.001" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_missing_trigger_resets_stale_staging" time="0.001" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_mutated_sequence_must_be_reprogrammed" time="0.002"><failure message="ValueError: section_type must be an integer, got 6.25.">self = &lt;test_pulsegen41.PulseGenTests testMethod=test_mutated_sequence_must_be_reprogrammed&gt;
+
+    def test_mutated_sequence_must_be_reprogrammed(self):
+        ip=FakeIP(); seq=obj(ip).program(); seq.SecList[1][1,1]=6.25
+&gt;       with self.assertRaises(RuntimeError):seq.start_sequence()
+
+tests\test_pulsegen41.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src_v3_9\fpga_mri.py:427: in start_sequence
+    self.validate_programmed()
+src_v3_9\fpga_mri.py:421: in validate_programmed
+    if not self.is_programmed or self._compile() != self._programmed_records:
+src_v3_9\fpga_mri.py:351: in _compile
+    d = normalize_sequence({'ExpConfig': _mapping(self.ExpConfig),
+src_v3_9\fpga_mri.py:219: in normalize_sequence
+    section_words(s)
+src_v3_9\fpga_mri.py:178: in section_words
+    stype = _bounded(s['section_type'], 'section_type', 0, 2)
+src_v3_9\fpga_mri.py:151: in _bounded
+    result = _as_int(value, field)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def _as_int(value, field_name):
+        result = _number(value, field_name)
+        if result != math.floor(result):
+&gt;           raise ValueError(f'{field_name} must be an integer, got {value!r}.')
+E           ValueError: section_type must be an integer, got 6.25.
+
+src_v3_9\fpga_mri.py:146: ValueError</failure></testcase><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_old_overlay_and_read_errors_fail_before_writes" time="0.003" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_patch_rejects_changed_globals" time="0.002" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_patch_updates_only_target_and_invalidates_cache" time="0.002" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_plot_contains_explicit_triggers" time="0.270" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_python_and_notebook_code_compiles" time="0.083" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_readback_and_status" time="0.002" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_readback_failure_blocks_old_and_new_objects" time="0.002" /><testcase classname="tests.test_pulsegen41.PulseGenTests" name="test_unordered_section_arrays_are_sorted" time="0.002" /></testsuite></testsuites>

@@ -1,0 +1,23 @@
+{
+  "version": "3.9.2",
+  "date": "2026-11-17",
+  "board_tested": false,
+  "affected_tests_passed": 165,
+  "test_report": "verification/v3_9_2_ui_tests.xml",
+  "physics_validation": "verification/v3_9_2_folder_validation.json",
+  "preserved_archives": {
+    "Unified_NMR_v3_8_frozen_2026-11-17.zip": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e",
+    "Unified_NMR_v3_9_3.9.0_2026-11-17.zip": "aa110c3ede57ddcb1a1948acfee8106f82c8682306a79dcddfefa7b58e3dc9fa",
+    "Unified_NMR_v3_9_3.9.1_2026-11-17.zip": "1d13448a31d85900f9f6a34d5414e57f8b5275d62993c7db1c4dbadbafa1cb6b"
+  },
+  "changes": [
+    "Compact initial TX / latest FID-derived Larmor summary; backend logs retained",
+    "One sequence folder, one full measurement per run; no resume, Next or Run all",
+    "Single map and concise quality summary; detailed controls collapsed",
+    "Fresh records after interruption; previous checkpoints archived; all-coil interrupt preserved"
+  ],
+  "limitations": [
+    "Local/headless UI and physics verification; no FPGA execution",
+    "B0 uses XY projection without slice selection; no live calibrated complex receiver installed"
+  ]
+}

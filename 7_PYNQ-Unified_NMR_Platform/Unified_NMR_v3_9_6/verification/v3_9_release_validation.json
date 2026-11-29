@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-17",
+  "software_version": "3.9.0",
+  "scope": "Host-local software integration and mock hardware; no FPGA download or board execution.",
+  "test_reports": [
+    {
+      "file": "verification/v3_9_release_tests.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "194",
+      "time": "217.958",
+      "timestamp": "2026-11-17T02:47:31.419805+01:00",
+      "hostname": "iis-pc219"
+    },
+    {
+      "file": "verification/v3_9_final_lifecycle_tests.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "39",
+      "time": "12.330",
+      "timestamp": "2026-11-17T02:53:30.018860+01:00",
+      "hostname": "iis-pc219"
+    }
+  ],
+  "unique_tests_passed": 197,
+  "warning": "One intentional duplicate ZIP-member fixture warning; malformed input is rejected.",
+  "memory_stress_report": "verification/validate_v3_9_memory.json",
+  "memory_engine_report": "verification/b0_memory_validation.json",
+  "physics_reference": "verification/b0_10mhz_10ppm_50utmm_demo/validation.json",
+  "review_cycles": [
+    {
+      "round": 1,
+      "focus": "Integration and memory failure audit",
+      "fixed": [
+        "unbounded repetition expansion",
+        "unbounded DMA waits",
+        "stale DMA handles after init",
+        "duplicate DMA allocations",
+        "full-isospin simulation arrays",
+        "retained FigureWidgets and uploads"
+      ]
+    },
+    {
+      "round": 2,
+      "focus": "Numerical and lifecycle verification",
+      "evidence": [
+        "B0 k-space relative difference 2.27e-16 vs prior full-array implementation",
+        "MRI reconstruction equals all six HostImager references",
+        "shared task admission, cancellation, malformed NPZ and low-memory tests"
+      ]
+    },
+    {
+      "round": 3,
+      "focus": "Independent integration review and repeated-run pressure",
+      "fixed": [
+        "Stop displayed as an error",
+        "low-RAM reconstruction panel init",
+        "queued result reference after close",
+        "six detached Sequence FID widgets"
+      ],
+      "evidence": [
+        "eight default B0 run/clear cycles",
+        "closed widget registry returns to zero",
+        "old result arrays released by weak reference",
+        "idle cleanup writes no DACs"
+      ]
+    }
+  ],
+  "v3_8_unchanged": true,
+  "v3_8_files_verified": 485,
+  "board_tested": false,
+  "remaining_hardware_validation": [
+    "Actual ZCU104 PS/CMA availability, sustained DMA cycles and cache coherency",
+    "Actual gradient settling, clocks, coherent paired-TE complex reception",
+    "Stop/timeout handling with real stream errors; Python cannot preempt a hung AXI transaction"
+  ]
+}

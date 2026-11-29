@@ -1,0 +1,419 @@
+{
+  "format_version": 1,
+  "phase_convention": "positive_offresonance_positive_phase",
+  "params": {
+    "acquisition_mode": "paired_gre",
+    "matrix_x": 16,
+    "matrix_y": 16,
+    "fov_x_mm": 8.0,
+    "fov_y_mm": 8.0,
+    "tube_diameter_mm": 5.0,
+    "dwell_us": 320.0,
+    "te1_ms": 8.0,
+    "te2_ms": 8.05,
+    "tr_ms": 100.0,
+    "rf_us": 90.0,
+    "rf_tx_mhz": 40.0,
+    "rf_rx_mhz": 40.0,
+    "pe_us": 2500.0,
+    "gradient_guard_us": 5.0,
+    "reference_dac": 2048,
+    "xy_max_gradient_ut_per_mm": 10.0,
+    "full_scale_delta_dac": 2047,
+    "gyromagnetic_mhz_per_t": 42.577478461,
+    "mask_fraction": 0.2,
+    "min_snr": 5.0,
+    "demo_offset_hz": 0.0,
+    "demo_mixed_rms_ppm": 40.0,
+    "demo_gx_hz_per_mm": 0.4,
+    "demo_gy_hz_per_mm": -0.3,
+    "demo_curvature_hz_per_mm2": 0.01,
+    "demo_t2star_ms": 30.0,
+    "subvoxel_factor": 64,
+    "demo_noise": 0.0001,
+    "seed": 42
+  },
+  "metadata": {
+    "te1_ms": 8.0,
+    "te2_ms": 8.049999999999999,
+    "delta_te_ms": 0.04999999999999796,
+    "unambiguous_hz": 10000.000000000407,
+    "fov_x_mm": 8.000043316409213,
+    "requested_fov_x_mm": 8.0,
+    "fov_y_mm": 8.0,
+    "scan_count": 32,
+    "rx_samples_per_echo": 16,
+    "sample_dwell_us": 320.0,
+    "adc_clock_div": 32000,
+    "duration_per_scan_ms": 99.99999999999999,
+    "acquisition_mode": "paired_gre",
+    "sample_time_convention": "center_of_dwell_interval",
+    "timing_origin": "RF pulse midpoint; programmed timing, not measured ADC latency",
+    "readout_dac_delta": 1878,
+    "pe_dac_deltas": [
+      -1923,
+      -1683,
+      -1442,
+      -1202,
+      -962,
+      -721,
+      -481,
+      -240,
+      0,
+      240,
+      481,
+      721,
+      962,
+      1202,
+      1442,
+      1683
+    ],
+    "gradient_hz_per_mm_dac": 0.20799940625793845,
+    "xy_max_gradient_ut_per_mm": 10.0,
+    "z_max_gradient_ut_per_mm": 20.0,
+    "z_encoding_used": false,
+    "readout_gradient_hz_per_mm": 390.6228849524084,
+    "readout_gradient_ut_per_mm": 9.174401563263313,
+    "sample_field_rms_hz": 1600.0,
+    "expected_rms_displacement_mm": 4.096022178001517,
+    "geometry_precondition_limited": true,
+    "adc_nyquist_hz": 1562.5000000000002,
+    "encoding_tube_halfband_hz": 976.557212381021,
+    "scope": "2D non-slice-selective projection along Z; not a slice or FASTMAP",
+    "calibration": "XY maximum 10 uT/mm at +2047 DAC by user specification; quantitative hardware use still needs calibration"
+  },
+  "scan_schedule": [
+    {
+      "pe_index": 0,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 0,
+      "sequence_file": "sequences/scan_0000_pe_000_echo_1.json"
+    },
+    {
+      "pe_index": 0,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 1,
+      "sequence_file": "sequences/scan_0001_pe_000_echo_2.json"
+    },
+    {
+      "pe_index": 1,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 2,
+      "sequence_file": "sequences/scan_0002_pe_001_echo_1.json"
+    },
+    {
+      "pe_index": 1,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 3,
+      "sequence_file": "sequences/scan_0003_pe_001_echo_2.json"
+    },
+    {
+      "pe_index": 2,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 4,
+      "sequence_file": "sequences/scan_0004_pe_002_echo_1.json"
+    },
+    {
+      "pe_index": 2,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 5,
+      "sequence_file": "sequences/scan_0005_pe_002_echo_2.json"
+    },
+    {
+      "pe_index": 3,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 6,
+      "sequence_file": "sequences/scan_0006_pe_003_echo_1.json"
+    },
+    {
+      "pe_index": 3,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 7,
+      "sequence_file": "sequences/scan_0007_pe_003_echo_2.json"
+    },
+    {
+      "pe_index": 4,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 8,
+      "sequence_file": "sequences/scan_0008_pe_004_echo_1.json"
+    },
+    {
+      "pe_index": 4,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 9,
+      "sequence_file": "sequences/scan_0009_pe_004_echo_2.json"
+    },
+    {
+      "pe_index": 5,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 10,
+      "sequence_file": "sequences/scan_0010_pe_005_echo_1.json"
+    },
+    {
+      "pe_index": 5,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 11,
+      "sequence_file": "sequences/scan_0011_pe_005_echo_2.json"
+    },
+    {
+      "pe_index": 6,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 12,
+      "sequence_file": "sequences/scan_0012_pe_006_echo_1.json"
+    },
+    {
+      "pe_index": 6,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 13,
+      "sequence_file": "sequences/scan_0013_pe_006_echo_2.json"
+    },
+    {
+      "pe_index": 7,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 14,
+      "sequence_file": "sequences/scan_0014_pe_007_echo_1.json"
+    },
+    {
+      "pe_index": 7,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 15,
+      "sequence_file": "sequences/scan_0015_pe_007_echo_2.json"
+    },
+    {
+      "pe_index": 8,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 16,
+      "sequence_file": "sequences/scan_0016_pe_008_echo_1.json"
+    },
+    {
+      "pe_index": 8,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 17,
+      "sequence_file": "sequences/scan_0017_pe_008_echo_2.json"
+    },
+    {
+      "pe_index": 9,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 18,
+      "sequence_file": "sequences/scan_0018_pe_009_echo_1.json"
+    },
+    {
+      "pe_index": 9,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 19,
+      "sequence_file": "sequences/scan_0019_pe_009_echo_2.json"
+    },
+    {
+      "pe_index": 10,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 20,
+      "sequence_file": "sequences/scan_0020_pe_010_echo_1.json"
+    },
+    {
+      "pe_index": 10,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 21,
+      "sequence_file": "sequences/scan_0021_pe_010_echo_2.json"
+    },
+    {
+      "pe_index": 11,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 22,
+      "sequence_file": "sequences/scan_0022_pe_011_echo_1.json"
+    },
+    {
+      "pe_index": 11,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 23,
+      "sequence_file": "sequences/scan_0023_pe_011_echo_2.json"
+    },
+    {
+      "pe_index": 12,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 24,
+      "sequence_file": "sequences/scan_0024_pe_012_echo_1.json"
+    },
+    {
+      "pe_index": 12,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 25,
+      "sequence_file": "sequences/scan_0025_pe_012_echo_2.json"
+    },
+    {
+      "pe_index": 13,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 26,
+      "sequence_file": "sequences/scan_0026_pe_013_echo_1.json"
+    },
+    {
+      "pe_index": 13,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 27,
+      "sequence_file": "sequences/scan_0027_pe_013_echo_2.json"
+    },
+    {
+      "pe_index": 14,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 28,
+      "sequence_file": "sequences/scan_0028_pe_014_echo_1.json"
+    },
+    {
+      "pe_index": 14,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 29,
+      "sequence_file": "sequences/scan_0029_pe_014_echo_2.json"
+    },
+    {
+      "pe_index": 15,
+      "echo_index": 0,
+      "te_ms": 8.0,
+      "scan_index": 30,
+      "sequence_file": "sequences/scan_0030_pe_015_echo_1.json"
+    },
+    {
+      "pe_index": 15,
+      "echo_index": 1,
+      "te_ms": 8.049999999999999,
+      "scan_index": 31,
+      "sequence_file": "sequences/scan_0031_pe_015_echo_2.json"
+    }
+  ],
+  "sequence_files": [
+    "sequences/scan_0000_pe_000_echo_1.json",
+    "sequences/scan_0001_pe_000_echo_2.json",
+    "sequences/scan_0002_pe_001_echo_1.json",
+    "sequences/scan_0003_pe_001_echo_2.json",
+    "sequences/scan_0004_pe_002_echo_1.json",
+    "sequences/scan_0005_pe_002_echo_2.json",
+    "sequences/scan_0006_pe_003_echo_1.json",
+    "sequences/scan_0007_pe_003_echo_2.json",
+    "sequences/scan_0008_pe_004_echo_1.json",
+    "sequences/scan_0009_pe_004_echo_2.json",
+    "sequences/scan_0010_pe_005_echo_1.json",
+    "sequences/scan_0011_pe_005_echo_2.json",
+    "sequences/scan_0012_pe_006_echo_1.json",
+    "sequences/scan_0013_pe_006_echo_2.json",
+    "sequences/scan_0014_pe_007_echo_1.json",
+    "sequences/scan_0015_pe_007_echo_2.json",
+    "sequences/scan_0016_pe_008_echo_1.json",
+    "sequences/scan_0017_pe_008_echo_2.json",
+    "sequences/scan_0018_pe_009_echo_1.json",
+    "sequences/scan_0019_pe_009_echo_2.json",
+    "sequences/scan_0020_pe_010_echo_1.json",
+    "sequences/scan_0021_pe_010_echo_2.json",
+    "sequences/scan_0022_pe_011_echo_1.json",
+    "sequences/scan_0023_pe_011_echo_2.json",
+    "sequences/scan_0024_pe_012_echo_1.json",
+    "sequences/scan_0025_pe_012_echo_2.json",
+    "sequences/scan_0026_pe_013_echo_1.json",
+    "sequences/scan_0027_pe_013_echo_2.json",
+    "sequences/scan_0028_pe_014_echo_1.json",
+    "sequences/scan_0029_pe_014_echo_2.json",
+    "sequences/scan_0030_pe_015_echo_1.json",
+    "sequences/scan_0031_pe_015_echo_2.json"
+  ],
+  "kx_per_mm": [
+    -0.9374949238857802,
+    -0.8124956007010095,
+    -0.6874962775162388,
+    -0.5624969543314681,
+    -0.4374976311466974,
+    -0.3124983079619267,
+    -0.18749898477715599,
+    -0.06249966159238529,
+    0.06249966159238529,
+    0.1874989847771561,
+    0.3124983079619267,
+    0.4374976311466975,
+    0.5624969543314683,
+    0.6874962775162389,
+    0.8124956007010097,
+    0.9374949238857803
+  ],
+  "ky_per_mm": [
+    -0.9999571455850391,
+    -0.8751575018302761,
+    -0.749837859559868,
+    -0.6250382158051051,
+    -0.500238572050342,
+    -0.374918929779934,
+    -0.250119286025171,
+    -0.12479964375476307,
+    0.0,
+    0.12479964375476307,
+    0.250119286025171,
+    0.374918929779934,
+    0.500238572050342,
+    0.6250382158051051,
+    0.749837859559868,
+    0.8751575018302761
+  ],
+  "sample_times_s": [
+    [
+      0.005599999999999999,
+      0.00592,
+      0.006239999999999999,
+      0.00656,
+      0.006879999999999999,
+      0.0072,
+      0.007519999999999999,
+      0.00784,
+      0.008159999999999999,
+      0.00848,
+      0.008799999999999999,
+      0.00912,
+      0.009439999999999999,
+      0.00976,
+      0.01008,
+      0.0104
+    ],
+    [
+      0.005649999999999999,
+      0.00597,
+      0.006289999999999999,
+      0.0066099999999999996,
+      0.006929999999999999,
+      0.0072499999999999995,
+      0.007569999999999999,
+      0.00789,
+      0.008209999999999999,
+      0.00853,
+      0.008849999999999998,
+      0.00917,
+      0.00949,
+      0.00981,
+      0.010129999999999998,
+      0.01045
+    ]
+  ]
+}

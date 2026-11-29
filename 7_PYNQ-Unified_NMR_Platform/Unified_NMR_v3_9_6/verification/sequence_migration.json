@@ -1,0 +1,32 @@
+{
+  "normalized": [
+    "2DTOCSY_WithDT.txt",
+    "ADVSEQ_01_FRANK_16x16_256pulse_explicit.txt",
+    "ADVSEQ_02_2D_COSY_64t1_explicit.txt",
+    "ADVSEQ_03_DW_SE_EPI_32line_explicit.txt",
+    "ADVSEQ_04_2D_TOCSY_MLEV17_realistic_template.txt",
+    "ADVSEQ_04_2D_TOCSY_MLEV17_v2_delay_5us.txt",
+    "FID.txt",
+    "PRESAT_WATER_SUPPRESSION_CRASHER_FID.txt",
+    "PRESAT_WATER_SUPPRESSION_CRASHER_FID_Configured_FromNotebook.txt",
+    "SSFP_NMR_Template.txt",
+    "W5_WATERGATE_DoubleGradient_Realistic.txt",
+    "W5_watergate_hotfix.txt",
+    "W5_WATERGATE_PAPER_V3_PREFETCH.txt",
+    "W5_WATERGATE_SingleGradient_Realistic.txt",
+    "WaterSuppression/PRESAT_WATER_SUPPRESSION_CRASHER_FID.txt",
+    "WaterSuppression/PRESAT_WATER_SUPPRESSION_CRASHER_FID_Configured_FromNotebook.txt",
+    "WaterSuppression/W5_WATERGATE_DoubleGradient_Configured_FromNotebook.txt",
+    "WaterSuppression/W5_WATERGATE_DoubleGradient_Realistic.txt",
+    "WaterSuppression/W5_WATERGATE_SingleGradient_Configured_FromNotebook.txt",
+    "WaterSuppression/W5_WATERGATE_SingleGradient_Realistic.txt"
+  ],
+  "archived_incompatible": {
+    "BPECSE_V3_Type15_R6_NoGradient_EchoCalib.txt": "section_type must be 0..2, got 4.",
+    "TSE_V4R2.txt": "Gpe_pos: active gradient sweep is unsupported by PulseGen 4.1. Expand it to explicit per-section gradient DAC values.",
+    "TypeSingleSE549.txt": "section_id values must be unique and contiguous from 0 to nr_sections - 1."
+  },
+  "added_examples": [
+    "TSE_EXPLICIT_PG41.txt (static starting example; not a conversion of the old per-echo sweep)"
+  ]
+}

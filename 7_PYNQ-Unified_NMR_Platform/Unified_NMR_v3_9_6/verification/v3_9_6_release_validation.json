@@ -1,0 +1,36 @@
+{
+  "version": "3.9.6",
+  "date": "2026-11-30",
+  "board_tested": false,
+  "test_counts": {
+    "v3_9_6_release_tests.xml": 475,
+    "v3_9_6_controls_tests.xml": 71
+  },
+  "overlay_unchanged": true,
+  "preserved_archives": {
+    "Unified_NMR_v3_8_FPGA_Demo.zip": "1ceedd27ed193ddcd02f5255ee1bf63b7fe93159a12b7968c55ed306126f12a8",
+    "Unified_NMR_v3_8_frozen_2026-11-17.zip": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e",
+    "Unified_NMR_v3_9_3.9.0_2026-11-17.zip": "aa110c3ede57ddcb1a1948acfee8106f82c8682306a79dcddfefa7b58e3dc9fa",
+    "Unified_NMR_v3_9_3.9.1_2026-11-17.zip": "1d13448a31d85900f9f6a34d5414e57f8b5275d62993c7db1c4dbadbafa1cb6b",
+    "Unified_NMR_v3_9_3.9.2_2026-11-17.zip": "58f081c2784ec91592b1aab94d1557f02d054936b3fdadd054934985c3f7df88",
+    "Unified_NMR_v3_9_3.9.3_2026-11-17.zip": "e75b27c0a5918d5578b1377b8f7e7fcb5fdf5ce80bad2441219860326a43376d",
+    "Unified_NMR_v3_9_3.9.4_2026-11-29.zip": "1e527f3f979628a537a1fa6883d0862c5a00ab2d9c284ffd128e765495ae6f48",
+    "Unified_NMR_v3_9_3.9.5_2026-11-29.zip": "8fb4ae46b93bb41260c33722219a39ba9220d0d52bc6c55d53d80e4a859bf0c2"
+  },
+  "evidence": [
+    "verification/v3_9_6_rounds_validation.json",
+    "verification/v3_9_6_memory_validation.json"
+  ],
+  "changes": [
+    "Configurable total convergence passes (1–100, default 3)",
+    "Median of averages independent frequency estimates per pass; scoring still averages waveforms",
+    "Zero-based channel-list offset in round 1; full list in later rounds for all built-ins",
+    "Reuse last calibrated fields on continuation only when sequence/multiplier match",
+    "English main/measurement notebooks and MAG_MEASUREMENT_README.md"
+  ],
+  "limitations": [
+    "Local verification only; no FPGA execution",
+    "Continuation is a new run requiring a valid baseline, not checkpoint resumption",
+    "SNR gates, correction bounds and convergence verification remain active"
+  ]
+}

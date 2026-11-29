@@ -1,0 +1,7 @@
+Unified NMR v3.9.6 - HOST VALIDATED / BOARD VALIDATION PENDING
+475 full-suite tests and 71 focused checks passed.
+Configurable convergence pass limit; optional median frequency calibration.
+First-round channel-list continuation for all three strategies; no DAC reset.
+English main and measurement notebooks; see MAG_MEASUREMENT_README.md.
+Three two-round local demos and six memory cycles passed.
+No FPGA execution; BIT/HWH unchanged. Restart the kernel before launching.

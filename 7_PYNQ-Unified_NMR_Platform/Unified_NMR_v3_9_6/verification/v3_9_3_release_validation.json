@@ -1,0 +1,25 @@
+{
+  "version": "3.9.3",
+  "date": "2026-11-17",
+  "board_tested": false,
+  "affected_tests_passed": 121,
+  "test_reports": [
+    "v3_9_3_rounds_tests.xml",
+    "v3_9_3_gp_tests.xml"
+  ],
+  "physics_validation": "verification/v3_9_3_rounds_validation.json",
+  "preserved_archives": {
+    "Unified_NMR_v3_8_frozen_2026-11-17.zip": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e",
+    "Unified_NMR_v3_9_3.9.0_2026-11-17.zip": "aa110c3ede57ddcb1a1948acfee8106f82c8682306a79dcddfefa7b58e3dc9fa",
+    "Unified_NMR_v3_9_3.9.1_2026-11-17.zip": "1d13448a31d85900f9f6a34d5414e57f8b5275d62993c7db1c4dbadbafa1cb6b",
+    "Unified_NMR_v3_9_3.9.2_2026-11-17.zip": "58f081c2784ec91592b1aab94d1557f02d054936b3fdadd054934985c3f7df88"
+  },
+  "changes": [
+    "All three built-ins support rounds 1–100 with previous-best DAC carry-forward",
+    "Per-round budgets, fresh Bayesian seeds/models, early target exit and Stop held values",
+    "Cumulative round/channel plot and same-sequence snapshot across a run"
+  ],
+  "limitations": [
+    "Local/headless GUI and synthetic FID verification; no FPGA execution"
+  ]
+}

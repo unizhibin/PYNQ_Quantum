@@ -1,0 +1,23 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "notebook": "JupyterLab, normal notebook output",
+  "sidebar": "file browser open",
+  "experiment_console": {
+    "height": 771.4,
+    "bottom": 952
+  },
+  "mri_post_processing": {
+    "bottom": 947.1000061035156,
+    "height": 766.5,
+    "viewport": {
+      "h": 1080,
+      "w": 1920
+    },
+    "width": 1473.4000244140625,
+    "x": 377.6000061035156,
+    "y": 180.6000061035156
+  }
+}

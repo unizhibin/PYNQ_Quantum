@@ -1,0 +1,5 @@
+{
+  "status": "stopped",
+  "complete": false,
+  "message": "Local interruption: simulated gradient sig/ref and all eight shim channels are zero. FPGA is not initialized; no hardware write occurred."
+}

@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "board_tested": false,
+  "cases": [
+    {
+      "strategy": "Golden Section",
+      "rounds": 2,
+      "measurements": 73,
+      "final_t2star_ms": 11.921396082580463,
+      "final_dac": {
+        "0": 264,
+        "1": 191,
+        "2": 309,
+        "3": 118,
+        "4": 236,
+        "5": 309,
+        "6": 191,
+        "7": 309
+      },
+      "annotations": [
+        "R1 \u00b7 Ch 0<br>Step 1\u20135",
+        "R1 \u00b7 Ch 1<br>Step 6\u201310",
+        "R1 \u00b7 Ch 2<br>Step 11\u201315",
+        "R1 \u00b7 Ch 3<br>Step 16\u201320",
+        "R1 \u00b7 Ch 6<br>Step 21\u201325",
+        "R1 \u00b7 Ch 7<br>Step 26\u201330",
+        "R1 \u00b7 Ch 5<br>Step 31\u201335",
+        "R1 \u00b7 Ch 4<br>Step 36\u201340",
+        "R2 \u00b7 Ch 0<br>Step 41\u201344",
+        "R2 \u00b7 Ch 1<br>Step 45\u201348",
+        "R2 \u00b7 Ch 2<br>Step 49\u201352",
+        "R2 \u00b7 Ch 3<br>Step 53\u201356",
+        "R2 \u00b7 Ch 6<br>Step 57\u201361",
+        "R2 \u00b7 Ch 7<br>Step 62\u201365",
+        "R2 \u00b7 Ch 5<br>Step 66\u201369",
+        "R2 \u00b7 Ch 4<br>Step 70\u201373"
+      ],
+      "elapsed_s": 10.301237699924968
+    },
+    {
+      "strategy": "Nelder-Mead",
+      "rounds": 2,
+      "measurements": 24,
+      "final_t2star_ms": 6.902793852852449,
+      "final_dac": {
+        "0": 94,
+        "1": 94,
+        "2": 94,
+        "3": 94,
+        "4": 94,
+        "5": 94,
+        "6": 94,
+        "7": 94
+      },
+      "annotations": [
+        "R1 \u00b7 Ch 0, 1, 2, 3, 4, 5, 6, 7<br>Step 1\u201312",
+        "R2 \u00b7 Ch 0, 1, 2, 3, 4, 5, 6, 7<br>Step 13\u201324"
+      ],
+      "elapsed_s": 3.294406900065951
+    },
+    {
+      "strategy": "Bounded Bayesian Optimization",
+      "rounds": 2,
+      "measurements": 6,
+      "final_t2star_ms": 8.830859539340247,
+      "final_dac": {
+        "0": 205,
+        "1": 102,
+        "2": 278,
+        "3": 294,
+        "4": 300,
+        "5": 360,
+        "6": 209,
+        "7": 89
+      },
+      "annotations": [
+        "R1 \u00b7 Ch 0, 1, 2, 3, 4, 5, 6, 7<br>Step 1\u20133",
+        "R2 \u00b7 Ch 0, 1, 2, 3, 4, 5, 6, 7<br>Step 4\u20136"
+      ],
+      "elapsed_s": 0.9439030999783427
+    }
+  ],
+  "widgets_before": 0,
+  "widgets_after": 0,
+  "log_file": "C:\\Users\\ac148126\\Documents\\ChatGPT\\ImagingDemo\\Software\\Unified_NMR_v3_9\\verification\\v3_9_5_rounds_demo.log"
+}

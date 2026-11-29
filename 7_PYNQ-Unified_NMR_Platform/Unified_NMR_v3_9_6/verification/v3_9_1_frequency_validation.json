@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "board_tested": false,
+  "cases": [
+    {
+      "pll_multi": 1.0,
+      "passes": 2,
+      "actual_tx_hz": 9999800.01959735,
+      "actual_lo_hz": 9899800.01959735,
+      "tx_field_mhz": 9.99980001959735,
+      "rx_field_mhz": 9.89980001959735,
+      "measured_if_hz": 99999.96354262985,
+      "correction_hz": -199.98040265001293
+    },
+    {
+      "pll_multi": 1.0,
+      "passes": 2,
+      "actual_tx_hz": 10000200.017464967,
+      "actual_lo_hz": 9900200.017464967,
+      "tx_field_mhz": 10.000200017464968,
+      "rx_field_mhz": 9.900200017464968,
+      "measured_if_hz": 99999.96567860217,
+      "correction_hz": 200.01746496767225
+    },
+    {
+      "pll_multi": 2.0,
+      "passes": 2,
+      "actual_tx_hz": 9999800.01959735,
+      "actual_lo_hz": 9899800.01959735,
+      "tx_field_mhz": 4.999900009798675,
+      "rx_field_mhz": 4.949900009798675,
+      "measured_if_hz": 99999.96354262985,
+      "correction_hz": -199.98040265001293
+    },
+    {
+      "pll_multi": 2.0,
+      "passes": 2,
+      "actual_tx_hz": 10000200.017464967,
+      "actual_lo_hz": 9900200.017464967,
+      "tx_field_mhz": 5.000100008732484,
+      "rx_field_mhz": 4.950100008732484,
+      "measured_if_hz": 99999.96567860217,
+      "correction_hz": 200.01746496767225
+    },
+    {
+      "pll_multi": 4.0,
+      "passes": 2,
+      "actual_tx_hz": 9999800.01959735,
+      "actual_lo_hz": 9899800.01959735,
+      "tx_field_mhz": 2.4999500048993375,
+      "rx_field_mhz": 2.4749500048993376,
+      "measured_if_hz": 99999.96354262985,
+      "correction_hz": -199.98040265001293
+    },
+    {
+      "pll_multi": 4.0,
+      "passes": 2,
+      "actual_tx_hz": 10000200.017464967,
+      "actual_lo_hz": 9900200.017464967,
+      "tx_field_mhz": 2.500050004366242,
+      "rx_field_mhz": 2.475050004366242,
+      "measured_if_hz": 99999.96567860217,
+      "correction_hz": 200.01746496767225
+    }
+  ],
+  "widgets_before_close": 766,
+  "widgets_after_close": 0
+}

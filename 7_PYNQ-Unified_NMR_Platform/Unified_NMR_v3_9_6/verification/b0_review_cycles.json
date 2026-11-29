@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-17",
+  "no_fpga": true,
+  "rounds": [
+    {
+      "round": 1,
+      "work": "Shared normalized connected gradient preview; explicit 5-us updates; independent B0 sequence/forward-model/panel implementations.",
+      "review_findings": [
+        "Old PG fixture asserted incompatible short gradient updates and old plot axis count.",
+        "Pure relative-magnitude masking would accept noise.",
+        "Preview of a new plan could retain an old result."
+      ]
+    },
+    {
+      "round": 2,
+      "work": "Independent timing/moment checks; SNR gate; stale-result/cancel guards; complex input contract.",
+      "review_findings": [
+        "Matplotlib preview double-truncated fractional clock duration.",
+        "Every RTL section can send gradient-valid, including same-vector short RF before a changed gradient.",
+        "Metadata TE/encoding could be tampered independently of explicit sections."
+      ]
+    },
+    {
+      "round": 3,
+      "work": "Fixed clock reuse, predecessor 5-us checks, short-RF guards, re-integrated plan validation, export/import/UI workflow.",
+      "validation": {
+        "tests_passed": 135,
+        "warnings": 46,
+        "seconds": 132.82,
+        "report": "v3_9_b0_round3_tests.xml"
+      },
+      "scope": "Before user supplied calibrated 40-MHz/40-ppm/5-mm scenario."
+    },
+    {
+      "round": 4,
+      "work": "Additional user-directed physical calibration and paired-TE strategy revision.",
+      "status": "complete",
+      "constraints": {
+        "larmor_mhz": 40,
+        "inhomogeneity_rms_ppm": 40,
+        "tube_diameter_mm": 5,
+        "xy_max_gradient_ut_per_mm": 10,
+        "positive_full_scale_dac_difference": 2047,
+        "z_factor": 2,
+        "axes": "XY, non-slice-selective"
+      },
+      "validation": {
+        "full_suite_passed": 139,
+        "warnings": 46,
+        "elapsed_seconds": 132.27,
+        "xml": "v3_9_b0_40mhz_tests.xml",
+        "panel_layout_recheck_passed": 16,
+        "convergence_report": "b0_subvoxel_convergence_40mhz.json",
+        "independent_review": "physical_40mhz_independent_review.json",
+        "final_demo": "b0_40mhz_demo/report.json"
+      },
+      "review_corrections": [
+        "Paired TE replaces infeasible 50-us spacing between two full same-excitation readouts.",
+        "Physical DAC calibration, ADC bandwidth and geometry limits are separate from phase wrapping.",
+        "32/64/128 subvoxel comparison; convergence not certified.",
+        "Exported scan schedule identifies PE/echo/TE and sequence file.",
+        "Map shown before detailed annotations; colorbars moved outside data and redundant Y labels removed."
+      ]
+    }
+  ]
+}

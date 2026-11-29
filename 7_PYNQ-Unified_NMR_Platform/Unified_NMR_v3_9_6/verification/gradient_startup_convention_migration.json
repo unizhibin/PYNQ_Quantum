@@ -1,0 +1,942 @@
+{
+  "date": "2026-11-17",
+  "scope": "section 0 convention, not a new hard startup validator",
+  "files": [
+    {
+      "file": "src_v3_9/Sequences/2DTOCSY_WithDT.txt",
+      "changes": [
+        {
+          "section": "TOCSY_recycle_reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 11.1062,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 11.2062,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 11.1062,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 11.2062,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/ADVSEQ_01_FRANK_16x16_256pulse_explicit.txt",
+      "changes": [
+        {
+          "section": "Section_0_InsertedDelay_00_50us",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/ADVSEQ_02_2D_COSY_64t1_explicit.txt",
+      "changes": [
+        {
+          "section": "Section_0_InsertedDelay_00_50us",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/ADVSEQ_03_DW_SE_EPI_32line_explicit.txt",
+      "changes": [
+        {
+          "section": "Section_0_InsertedDelay_00_50us",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 50.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/ADVSEQ_04_2D_TOCSY_MLEV17_realistic_template.txt",
+      "changes": [
+        {
+          "section": "TOCSY_recycle_reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 0.9,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 0.9,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/ADVSEQ_04_2D_TOCSY_MLEV17_v2_delay_5us.txt",
+      "changes": [
+        {
+          "section": "TOCSY_recycle_reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 2.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 1,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 5.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 1,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        },
+        {
+          "section": "TOCSY_d1_recycle_delay_1s",
+          "delay_before_us": 2.0,
+          "delay_after_us": 5.0,
+          "reason": "first explicit six-DAC update needs 5 us"
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/FID.txt",
+      "changes": [
+        {
+          "section": "StartDelay",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 2,
+            "mux": 0,
+            "phase_ch0": 0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0,
+            "frequency_ch1": 1,
+            "rstn": 0,
+            "x_gradient": 1024,
+            "y_gradient": 1024,
+            "z_gradient": 1024,
+            "x_ref": 1024,
+            "y_ref": 1024,
+            "z_ref": 1024,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 5.0,
+            "mux": 0,
+            "phase_ch0": 0,
+            "frequency_ch0": 1,
+            "phase_ch1": 0,
+            "frequency_ch1": 1,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        },
+        {
+          "section": "delay1",
+          "delay_before_us": 2,
+          "delay_after_us": 5.0,
+          "reason": "first explicit six-DAC update needs 5 us"
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/PRESAT_WATER_SUPPRESSION_CRASHER_FID.txt",
+      "changes": [
+        {
+          "section": "Section_0_PostPresat_Reset",
+          "before": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "section_id": 0,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "section_id": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/PRESAT_WATER_SUPPRESSION_CRASHER_FID_Configured_FromNotebook.txt",
+      "changes": [
+        {
+          "section": "Section_0_PostPresat_Reset",
+          "before": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 10.0,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 9.96,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "section_id": 0,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 10.0,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 9.96,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "section_id": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/SSFP_NMR_Template.txt",
+      "changes": [
+        {
+          "section": "Section_0_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.5,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.5,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.5,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.5,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/TSE_EXPLICIT_PG41.txt",
+      "changes": [
+        {
+          "section": "Section_0",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100,
+            "mux": 0,
+            "phase_ch0": 0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 0,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 0,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/W5_WATERGATE_DoubleGradient_Realistic.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/W5_watergate_hotfix.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/W5_WATERGATE_PAPER_V3_PREFETCH.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 2000,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 2000,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 100.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 7.49785,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 7.45785,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/W5_WATERGATE_SingleGradient_Realistic.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/PRESAT_WATER_SUPPRESSION_CRASHER_FID.txt",
+      "changes": [
+        {
+          "section": "Section_0_PostPresat_Reset",
+          "before": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "section_id": 0,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "section_id": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/PRESAT_WATER_SUPPRESSION_CRASHER_FID_Configured_FromNotebook.txt",
+      "changes": [
+        {
+          "section": "Section_0_PostPresat_Reset",
+          "before": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "section_id": 0,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_type": 2,
+            "delay": 10.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "section_id": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/W5_WATERGATE_DoubleGradient_Configured_FromNotebook.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/W5_WATERGATE_DoubleGradient_Realistic.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/W5_WATERGATE_SingleGradient_Configured_FromNotebook.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "src_v3_9/Sequences/WaterSuppression/W5_WATERGATE_SingleGradient_Realistic.txt",
+      "changes": [
+        {
+          "section": "Section_0_PreDelay_Reset",
+          "before": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 2000,
+            "z_gradient": 2000,
+            "x_ref": 0,
+            "y_ref": 2000,
+            "z_ref": 2000,
+            "trigger_mode": 0
+          },
+          "after": {
+            "section_id": 0,
+            "section_type": 2,
+            "delay": 3000000.0,
+            "mux": 0,
+            "phase_ch0": 0.0,
+            "frequency_ch0": 42.57748,
+            "phase_ch1": 0.0,
+            "frequency_ch1": 42.53748,
+            "rstn": 0,
+            "x_gradient": 0,
+            "y_gradient": 0,
+            "z_gradient": 0,
+            "x_ref": 0,
+            "y_ref": 0,
+            "z_ref": 0,
+            "trigger_mode": 0
+          }
+        }
+      ]
+    }
+  ]
+}

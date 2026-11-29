@@ -1,0 +1,65 @@
+Auto-Shim acquisition audit — v3.9.5, 2026-11-29
+
+Scope and evidence
+Python source, bundled PulseGen 4.1 HDL snapshot, host MMIO/DMA models and synthetic
+FIDs were inspected/tested. No FPGA programming, physical acquisition, ILA capture
+or timing-closure verification was performed. BIT/HWH are unchanged from v3.9.4.
+
+Findings
+1. Built-in candidate searches already apply DAC -> settle -> acquire_fid. The
+   acquisition callback already performs Larmor calibration when enabled. The
+   old score used the final verified calibration FID, not an arbitrary initial
+   off-resonance calibration frame. It did not acquire a distinct scoring frame.
+2. Hardware Sampling observers wrote registers without owning the active task.
+   Sampling/trigger edits could disturb a running acquisition. These edits and
+   Mixer/PLL/IF Amp toggles now reserve the task and restore rejected UI inputs.
+   Sending chip SPI configuration is also guarded.
+3. High-level experiment APIs already serialize tasks, commit and read back all
+   15 section words, wait for DMA, and wait for BUSY=0 at normal sequence end.
+   There was no missing await/asynchronous sequence writer in the normal runner.
+   However, direct MRI_Sequence/MRI_Section calls used PROGRAM_LOCK separately
+   from hardware acquisition, allowing raw programming to overlap a scan.
+   MRIOverlay.acquire now holds the same lock throughout validation, DMA arming,
+   execution, tail completion, stop and DMA cleanup. A stale programmed object
+   is still rejected before triggering.
+4. _disable formerly confirmed only the AXI enable register. The bundled CU's
+   i_en=0 branch resets state/timer but does not assign o_busy; BUSY can remain
+   latched after a forced stop. Waiting there for BUSY=0 would be incorrect.
+   EN is now held low for at least 100 us with readback before and after, allowing
+   the clocked reset/output pipeline to settle before RAM writes or restart.
+   Experiment configuration is read back on programming and before starting;
+   the enable write is also read back. These checks cannot certify a faulty or
+   stopped FPGA clock, nor hardware timing closure.
+5. Quick Config FID copied the historical file's X RX gradient (1536 versus
+   reference 1024), which correctly failed the unencoded-FID calibration gate.
+   Generated FIDs now use signal=reference on every axis/section, preserving
+   reference codes and the all-zero initial section. Arbitrary loaded files
+   are not silently rewritten; the historical FID.txt remains unchanged.
+
+Current scoring order (frequency calibration enabled)
+Apply candidate DACs -> settle_s -> calibration/verification scans (TR between
+passes/averages) -> tr_ms -> independent scoring acquisition -> tr_ms -> SNR and
+objective calculation. Calibration frames are excluded from the objective.
+Failed/cancelled calibration cannot advance to scoring. The extra scan is at the
+verified TX/RX settings; its SNR is evaluated independently. TR and flip-angle
+calibration still determine longitudinal recovery on the actual sample.
+
+Quick Config
+Successful Auto-Shim and measurement-notebook calibration copy the calibrated
+DDS field frequencies into qc_f_tx/qc_f_rx (actual frequency divided by pll_multi).
+This UI update performs no scan/programming and preserves the run's sequence
+snapshot. Generate the FID again, or use the notebook's apply-calibration cell,
+to load the calibrated complete sequence outside the ongoing Auto-Shim run.
+
+Verification
+verification/v3_9_5_release_tests.xml: complete suite.
+verification/v3_9_5_order_tests.xml: final focused regression, including all three
+strategies' settle ordering, real frequency feedback with a separate scoring
+frame, auto Quick Config updates, sampling conflicts, concurrent raw programming,
+register corruption and 300 repeated simulated program/start/abort cycles.
+verification/v3_9_5_rounds_validation.json: three two-round local FID demos.
+verification/v3_9_5_memory_validation.json: six lifecycle cycles and widget cleanup.
+
+Physical long-run failure remains unconfirmed. A successful host test establishes
+software behavior, not a diagnosis of FPGA clocking, synthesis timing, SPI delivery,
+RF excitation, receiver behavior or other notebooks accessing the same board.

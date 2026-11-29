@@ -1,0 +1,100 @@
+v3.9 gradient-control baseline review — 2026-11-17
+
+Version identity
+Software: v3.9 / src_v3_9, forked from the frozen v3.8 demo.
+Target overlay: Unified_NMR_v2.0; PulseGen IP: 4.1; gradient driver IP: 1.0.
+The old demo PulseGen 3.4 sweep behavior is historical, not the v3.9 target.
+overlay_manifest.json identifies the existing BIT/HWH pair. Both match the
+archived implementation/handoff files in MultiChannel_Design. Nine packaged
+PulseGen VHDL files match FPGA_IP_Core/fpga_pulse_generator_4.1 byte-for-byte.
+This is source/artifact identity evidence, not a fresh synthesis or board test.
+
+Python-to-hardware path
+1. SequencePanel creates/loads a section dictionary. normalize_sequence validates
+   the complete table before PulseGen writes. Each record contains duration,
+   TX/RX/delay type, mux, two DDS phase/frequency pairs, reset, six gradient DAC
+   codes and trigger_mode. Durations in microseconds become 100 MHz clock counts.
+2. MRI_Sequence.program validates live capabilities (15 words, 2048 sections,
+   two DDS channels), disables execution, writes global loop configuration,
+   stages each complete section and commits it to section RAM. Every RAM word
+   is read back. Partial loads invalidate reusable sequence objects.
+3. Hardware uses section RAM plus three registered prefetch entries, a timer,
+   section selection and repetition control. Each section's six gradient words
+   pass through two pipeline registers. There is no offset + step * counter
+   arithmetic in the PulseGen 4.1 gradient datapath.
+4. The output packs X/Y/Z/Xref/Yref/Zref into a 72-bit bus (six 12-bit codes),
+   with a valid strobe. The gradient SPI controller writes DAC input registers
+   0 through 5 and then issues update-all. The hardware exposes SPI at the
+   gradient connector. Shim DAC control uses separate IP/SPI paths.
+
+Important semantics
+- Six values are independent unsigned DAC codes. The FPGA does not subtract
+  reference values from gradients. Physical gradient units, polarity, zero and
+  the analog relationship of gradient/reference outputs require calibration.
+- A repeat window replays exactly the same records. It cannot change gradient
+  codes per echo. Python must expand varying echoes into explicit records, or
+  reprogram a table between acquisitions. Expansion must check the 2048 limit.
+- The gradient applies in TX, RX and delay sections; it is not restricted to a
+  dedicated gradient section type. References can also differ by section.
+- This is piecewise-constant section playback, not an arbitrary-waveform engine
+  with independent interpolation, slew-rate control or an analog settle detector.
+
+Register contract
+0x54/0x58/0x5C: X/Y/Z; 0x60/0x64/0x68: Xref/Yref/Zref.
+0x6C: commit; 0x70/0x74/0x78: readback section/word/data; 0x7C: trigger mode.
+Old sweep writes at 0x6C and above would target different operations. The old
+driver must never be paired with the new overlay. Hardware metadata and live
+capability checks now enforce this separation.
+
+Current gradient contract (updated with user decisions)
+- Generation convention: section 0 is delay, rstn=0, all six gradient/reference
+  codes zero. Existing bundled sequences follow it. Input validation does not
+  impose this convention. Stored zeros are not proof of a physical DAC-zero
+  transaction because current RTL does not strobe section 0 at startup.
+- Hardware design assumption supplied by the user: a full gradient update is
+  safe in 5 us. Software checks changed six-code vectors, first output and loop
+  edges against 5 us. Same-vector short RF subdivisions are allowed. No new
+  FIFO/handshake redesign is required for this development scope.
+- Shared preview: one normalized XYZ lane, three colors, (signal-ref)/ref,
+  connected vertical transitions. All-zero initialization maps to zero;
+  undefined reference or excursions beyond +/-1 get explicit display markers.
+  Integer DAC values remain the persistence and programming representation.
+- A trailing section outside the repeat window is still required by current RTL.
+- Stop/Hold/Neutral physical behavior remains separate from section storage and
+  from the existing Auto-Shim Stop/Zero controls.
+
+B0 mapping implementation
+A dedicated top-level B0 Mapping tab owns the parameters, sequence plan, preview,
+worker and maps. The selected approach is non-slice-selective 2D Cartesian
+same-polarity paired-TE GRE (two excitations per PE line). It represents a
+projection along Z, not a selected slice, 3D field map or localized FASTMAP.
+Each excitation is an explicit section table. Same-excitation dual GRE remains
+an optional mode when its timing constraints are feasible.
+Gradient prephasing, readout setup, matching echo k-space, rewinds and TR are
+compiled with integer DAC codes and 100 MHz timing. The demo forward signal
+uses integrated k-space and acquisition times, with off-resonance during readout,
+T2* decay and noise. Reconstruction does not receive the simulator truth.
+Results include principal-phase B0 in Hz, reliability mask, plane slopes,
+residual spread and alias/quality annotations. No shim corrections are applied.
+Real complex-data use needs measured gradient and receiver phase calibration;
+two arbitrary ADC channels are not assumed to be an I/Q pair.
+
+The calibrated default uses 40 MHz, a 5 mm tube, 40 ppm RMS mixed field,
+10 uT/mm X/Y full scale at +2047 DAC difference, and no Z encoding (Z calibration
+would be twice XY). TE 8/8.05 ms in separate coherent scans avoids the long
+same-excitation echo spacing, but does not fix readout distortion or dephasing.
+At 320 us dwell, the ADC Nyquist interval is +/-1562.5 Hz, independently of the
++/-10 kHz principal phase interval. The 1600 Hz RMS spatial field causes roughly
+4.10 mm RMS readout displacement. Results are qualified for geometric validity;
+the default severe-field demo is diagnostic, not a quantitative shim input.
+
+Evidence locations (relative to this directory)
+src_v3_9/fpga_mri.py: SECTION_WORDS, normalize_sequence, _write_section,
+  MRI_Sequence.program, visualize_sequence.
+src_v3_9/core_api.py: program_pulse_generator, acquire_preprogrammed_scan.
+src_v3_9/mri_overlay.py: _validate_hwh, initialize, gradient stream enable.
+verification/hdl_pulsegen41/4910/src/fpga_pulse_gen_pkg.vhd: 15-word layout.
+verification/hdl_pulsegen41/4910/src/fpga_pulse_gen_cu.vhd: Gradient_value_delay.
+verification/hdl_pulsegen41/4910/hdl/fpga_pulse_generator_v1_0.vhd: bus packing.
+verification/hdl_pulsegen41/fa91/hdl/fpga_pmod_da4.vhd: six writes + update-all.
+verification/hdl_pulsegen41/provenance.json: source identities and migration choices.

@@ -1,0 +1,131 @@
+{
+  "scenario": {
+    "acquisition_mode": "paired_gre",
+    "matrix_x": 16,
+    "matrix_y": 16,
+    "fov_x_mm": 8.0,
+    "fov_y_mm": 8.0,
+    "tube_diameter_mm": 5.0,
+    "dwell_us": 64.0,
+    "te1_ms": 1.7,
+    "te2_ms": 1.9,
+    "tr_ms": 100.0,
+    "rf_us": 90.0,
+    "rf_tx_mhz": 10.0,
+    "rf_rx_mhz": 10.0,
+    "pe_us": 500.0,
+    "gradient_guard_us": 5.0,
+    "reference_dac": 2048,
+    "xy_max_gradient_ut_per_mm": 50.0,
+    "full_scale_delta_dac": 2047,
+    "gyromagnetic_mhz_per_t": 42.577478461,
+    "mask_fraction": 0.2,
+    "min_snr": 5.0,
+    "demo_offset_hz": 0.0,
+    "demo_mixed_rms_ppm": 10.0,
+    "demo_gx_hz_per_mm": 0.4,
+    "demo_gy_hz_per_mm": -0.3,
+    "demo_curvature_hz_per_mm2": 0.01,
+    "demo_t2star_ms": 30.0,
+    "subvoxel_factor": 64,
+    "demo_noise": 0.0001,
+    "seed": 42
+  },
+  "checks": {
+    "truth_100_hz_rms": true,
+    "less_than_half_pixel_rms_displacement": true,
+    "no_model_readout_folding": true,
+    "no_model_adc_alias": true,
+    "at_least_95_percent_tube_coverage": true,
+    "field_rmse_below_15_hz_on_valid_tube_pixels": true,
+    "noise_seeds_meet_same_coverage_and_rmse": true,
+    "numerical_resolution_check": true,
+    "exported_scans_and_reimported_map_match": true
+  },
+  "all_checks_passed": true,
+  "max_final_gradient_moment_per_mm": 0.0,
+  "baseline_metrics": {
+    "valid_pixels": 88,
+    "mean_hz": 0.3052291787890185,
+    "std_hz": 105.23715808742003,
+    "peak_to_peak_hz": 370.321029774043,
+    "plane_offset_hz": 0.47478005589450045,
+    "slope_x_hz_per_mm": 67.36116700538103,
+    "slope_y_hz_per_mm": -45.58728374023624,
+    "residual_std_hz": 20.553186504185962,
+    "encoding_condition": 1.0044996695360235,
+    "near_wrap_fraction": 0.0,
+    "noise_sigma_echo1": 0.04744485326856032,
+    "noise_sigma_echo2": 0.048921119618458915,
+    "valid_map": true,
+    "quality_status": "signal_valid_geometry_unverified",
+    "demo_truth_rms_hz": 100.0,
+    "demo_truth_rms_ppm": 10.0,
+    "demo_fold_fraction": 0.0,
+    "demo_max_abs_slope_over_read_gradient": 0.06454595082876273,
+    "demo_max_isochromat_phase_step_rad": 0.060747495602005326,
+    "demo_subvoxel_factor": 64,
+    "demo_quadrature_convergence": "not_certified",
+    "demo_rms_displacement_mm": 0.051200277225018964,
+    "demo_signal_mask_tube_fraction": 0.9887640449438202,
+    "demo_aliased_truth_fraction": 0.0,
+    "demo_receiver_frequency_alias_fraction": 0.0,
+    "demo_rmse_hz": 7.768456776956264
+  },
+  "convergence": {
+    "noise_disabled": true,
+    "converged": false,
+    "note": "Resolution comparison only; no quantitative map accuracy certified.",
+    "rows": [
+      {
+        "subvoxel_factor": 32,
+        "kspace_norm": 0.7340368970617388,
+        "relative_change_from_previous": null,
+        "max_neighbor_phase_bound_rad": 0.12148962600640947
+      },
+      {
+        "subvoxel_factor": 64,
+        "kspace_norm": 0.7339092578532416,
+        "relative_change_from_previous": 0.000772408609272392,
+        "max_neighbor_phase_bound_rad": 0.060747495602005326
+      },
+      {
+        "subvoxel_factor": 128,
+        "kspace_norm": 0.7339145575856083,
+        "relative_change_from_previous": 0.00022221282277300476,
+        "max_neighbor_phase_bound_rad": 0.03037396272697375
+      }
+    ]
+  },
+  "numerical_resolution_check": {
+    "relative_kspace_tolerance": 0.01,
+    "relative_change_64_to_128": 0.00022221282277300476,
+    "passes_tolerance": true
+  },
+  "noise_seed_checks": [
+    {
+      "demo_rmse_hz": 7.290484243927963,
+      "demo_signal_mask_tube_fraction": 0.9887640449438202,
+      "demo_fold_fraction": 0.0,
+      "demo_receiver_frequency_alias_fraction": 0.0,
+      "seed": 0
+    },
+    {
+      "demo_rmse_hz": 7.197192958192498,
+      "demo_signal_mask_tube_fraction": 0.9887640449438202,
+      "demo_fold_fraction": 0.0,
+      "demo_receiver_frequency_alias_fraction": 0.0,
+      "seed": 1
+    },
+    {
+      "demo_rmse_hz": 7.0373646168022255,
+      "demo_signal_mask_tube_fraction": 0.9887640449438202,
+      "demo_fold_fraction": 0.0,
+      "demo_receiver_frequency_alias_fraction": 0.0,
+      "seed": 2
+    }
+  ],
+  "fpga_accessed": false,
+  "shim_dacs_written": false,
+  "scope": "One synthetic mixed field and specified noise; no physical hardware accuracy certification. RMS field error is a measurement error, not a post-shimming residual."
+}

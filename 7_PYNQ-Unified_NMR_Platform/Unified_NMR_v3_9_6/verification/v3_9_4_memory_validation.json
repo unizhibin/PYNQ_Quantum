@@ -1,0 +1,114 @@
+{
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.9",
+  "hardware_access": false,
+  "cycles": [
+    {
+      "cycle": 1,
+      "elapsed_s": 2.259,
+      "rss_start_bytes": 238702592,
+      "rss_peak_sampled_bytes": 247627776,
+      "rss_after_clear_bytes": 247607296,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    },
+    {
+      "cycle": 2,
+      "elapsed_s": 2.198,
+      "rss_start_bytes": 247607296,
+      "rss_peak_sampled_bytes": 248348672,
+      "rss_after_clear_bytes": 248262656,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    },
+    {
+      "cycle": 3,
+      "elapsed_s": 2.28,
+      "rss_start_bytes": 248262656,
+      "rss_peak_sampled_bytes": 248348672,
+      "rss_after_clear_bytes": 248262656,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    },
+    {
+      "cycle": 4,
+      "elapsed_s": 2.226,
+      "rss_start_bytes": 248262656,
+      "rss_peak_sampled_bytes": 248348672,
+      "rss_after_clear_bytes": 248266752,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    },
+    {
+      "cycle": 5,
+      "elapsed_s": 2.044,
+      "rss_start_bytes": 248266752,
+      "rss_peak_sampled_bytes": 248352768,
+      "rss_after_clear_bytes": 248266752,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    },
+    {
+      "cycle": 6,
+      "elapsed_s": 2.145,
+      "rss_start_bytes": 248266752,
+      "rss_peak_sampled_bytes": 248352768,
+      "rss_after_clear_bytes": 248266752,
+      "widgets_after_clear": 760,
+      "arrays_released": true
+    }
+  ],
+  "params": {
+    "acquisition_mode": "paired_gre",
+    "matrix_x": 16,
+    "matrix_y": 16,
+    "fov_x_mm": 8.0,
+    "fov_y_mm": 8.0,
+    "tube_diameter_mm": 5.0,
+    "dwell_us": 64.0,
+    "te1_ms": 1.7,
+    "te2_ms": 1.9,
+    "tr_ms": 100.0,
+    "rf_us": 90.0,
+    "rf_tx_mhz": 10.0,
+    "rf_rx_mhz": 10.0,
+    "pe_us": 500.0,
+    "gradient_guard_us": 5.0,
+    "reference_dac": 2048,
+    "xy_max_gradient_ut_per_mm": 50.0,
+    "full_scale_delta_dac": 2047,
+    "gyromagnetic_mhz_per_t": 42.577478461,
+    "mask_fraction": 0.2,
+    "min_snr": 5.0,
+    "demo_offset_hz": 0.0,
+    "demo_mixed_rms_ppm": 10.0,
+    "demo_gx_hz_per_mm": 0.4,
+    "demo_gy_hz_per_mm": -0.3,
+    "demo_curvature_hz_per_mm2": 0.01,
+    "demo_t2star_ms": 30.0,
+    "subvoxel_factor": 64,
+    "demo_noise": 0.0001,
+    "seed": 42
+  },
+  "estimated_simulation_increment_bytes": 41959424,
+  "memory_snapshot_before": {
+    "total_bytes": 68484825088,
+    "available_bytes": 38655934464,
+    "cma_free_bytes": null,
+    "process_rss_bytes": 238702592
+  },
+  "widgets_after_app_import": 763,
+  "warmup_cycles": 2,
+  "warmed_rss_spread_bytes": 4096,
+  "idle_release_adc_and_recon_arrays": true,
+  "idle_release_dac_accesses": 0,
+  "idle_release_buffer_calls": 1,
+  "passed": true,
+  "widgets_after_close_gui": 0,
+  "memory_snapshot_after": {
+    "total_bytes": 68484825088,
+    "available_bytes": 38666383360,
+    "cma_free_bytes": null,
+    "process_rss_bytes": 248266752
+  }
+}

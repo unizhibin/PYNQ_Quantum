@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-17",
+  "fpga_accessed": false,
+  "shim_dacs_written": false,
+  "full_suite": {
+    "passed": 139,
+    "warnings": 46,
+    "seconds": 132.27,
+    "report": "v3_9_b0_40mhz_tests.xml"
+  },
+  "final_panel_checks": {
+    "passed": 16,
+    "seconds": 7.15
+  },
+  "browser_verified": [
+    "Main app has three peer tabs including independent B0 Mapping",
+    "40 MHz default prompt and 32 paired scan choices",
+    "Local demo completed with geometry_limited annotation",
+    "Stop cancels local simulation without presenting a partial map",
+    "Connected normalized XYZ preview and focused encoding interval",
+    "Maps shown before detailed conclusions"
+  ],
+  "review_rounds": "b0_review_cycles.json",
+  "physical_review": "physical_40mhz_independent_review.json",
+  "convergence": "b0_subvoxel_convergence_40mhz.json",
+  "result": "b0_40mhz_demo/report.json",
+  "parent_v38_files_unchanged": 485,
+  "parent_archive_sha256": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e",
+  "matching_pg41_bit_hwh_verified": true,
+  "limitations": [
+    "No FPGA timing/ADC phase/gradient-current validation performed",
+    "Section0 stored zeros are a convention; current RTL startup does not strobe its gradient codes",
+    "No slice selection; simulated field/object uniform along Z",
+    "40-ppm scenario has severe readout distortion, signal loss and ADC-bandwidth limitations",
+    "Subvoxel convergence not certified; no quantitative shim correction",
+    "Existing ipywidgets/traitlets layout deprecation warnings remain"
+  ]
+}

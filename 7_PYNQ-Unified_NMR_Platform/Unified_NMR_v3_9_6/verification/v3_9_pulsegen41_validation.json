@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-17",
+  "unique_tests_passed_after_recheck": 75,
+  "full_run": {
+    "passed": 74,
+    "failed": 1,
+    "report": "v3_9_pulsegen41_tests.xml"
+  },
+  "initial_failure": "A legacy regression asserted the v3.6 bitstream identity. Updated to the selected v2.0 overlay and manifest hashes.",
+  "targeted_recheck": {
+    "passed": 2,
+    "failed": 0,
+    "report": "v3_9_pulsegen41_recheck.xml"
+  },
+  "freeze_manifest_verified": true,
+  "v3_8_shim_and_reconstruction_preserved_except_namespace": true,
+  "fpga_downloaded": false,
+  "hdl_rebuilt": false,
+  "warnings": "Existing traitlets Layout argument deprecations."
+}

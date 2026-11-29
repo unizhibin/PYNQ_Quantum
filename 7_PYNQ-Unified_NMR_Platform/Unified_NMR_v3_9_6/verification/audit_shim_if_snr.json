@@ -1,0 +1,709 @@
+{
+  "synthetic_only": true,
+  "production_algorithm_modified": true,
+  "short_fid_parameters": {
+    "t2star_ms": 0.5,
+    "acquisition_ms": 20,
+    "start_us": 100,
+    "true_if_hz": 100000,
+    "amplitude": 0.8975833874428645,
+    "noise_std": 0.005
+  },
+  "short_fid": {
+    "source": "Provided ADC arrays; no physical acquisition performed",
+    "calibration_channel": 0,
+    "threshold": 8.0,
+    "adc0": {
+      "legacy_hann_reference": {
+        "window": "Hann",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 100097.65625,
+        "peak_height": 2.6083943492938495,
+        "background_median": 0.340966581580171,
+        "background_std": 0.20728787742054494,
+        "peak_over_median": 7.6500000006028195,
+        "baseline_subtracted_peak_over_magnitude_std": 10.938544964274628,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            98091.12548828125
+          ],
+          [
+            102104.18701171875,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "same_crop_rectangular": {
+        "window": "rectangular",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 183.98601383339843,
+        "background_median": 5.357848779125664,
+        "background_std": 5.4220967022885365,
+        "peak_over_median": 34.3395309233462,
+        "baseline_subtracted_peak_over_magnitude_std": 32.94448160226986,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "uncropped_rectangular": {
+        "window": "rectangular",
+        "start_us": 0,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 20000,
+        "retained_duration_ms": 20.0,
+        "native_bin_hz": 50.0,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 224.6846505668438,
+        "background_median": 6.511056555712299,
+        "background_std": 6.601594373804421,
+        "peak_over_median": 34.50817062397082,
+        "baseline_subtracted_peak_over_magnitude_std": 33.048621538587604,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "measurement_notebook": {
+        "peak_khz": 100.0,
+        "fwhm_hz": 1106.796497288002,
+        "snr": 422.7319948057882,
+        "peak_at_boundary": false,
+        "usable": true,
+        "background_median": 0.7821518471042708,
+        "background_std": 0.4327580040969458,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "definition": "(peak - median(background)) / std(background)",
+        "window": "rectangular",
+        "search_range_hz": [
+          60000,
+          140000
+        ]
+      }
+    },
+    "adc1": {
+      "legacy_hann_reference": {
+        "window": "Hann",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 100097.65625,
+        "peak_height": 2.6083943492938495,
+        "background_median": 0.340966581580171,
+        "background_std": 0.20728787742054494,
+        "peak_over_median": 7.6500000006028195,
+        "baseline_subtracted_peak_over_magnitude_std": 10.938544964274628,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            98091.12548828125
+          ],
+          [
+            102104.18701171875,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "same_crop_rectangular": {
+        "window": "rectangular",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 183.98601383339843,
+        "background_median": 5.357848779125664,
+        "background_std": 5.4220967022885365,
+        "peak_over_median": 34.3395309233462,
+        "baseline_subtracted_peak_over_magnitude_std": 32.94448160226986,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "uncropped_rectangular": {
+        "window": "rectangular",
+        "start_us": 0,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 20000,
+        "retained_duration_ms": 20.0,
+        "native_bin_hz": 50.0,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 224.6846505668438,
+        "background_median": 6.511056555712299,
+        "background_std": 6.601594373804421,
+        "peak_over_median": 34.50817062397082,
+        "baseline_subtracted_peak_over_magnitude_std": 33.048621538587604,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "measurement_notebook": {
+        "peak_khz": 100.0,
+        "fwhm_hz": 1106.796497288002,
+        "snr": 422.7319948057882,
+        "peak_at_boundary": false,
+        "usable": true,
+        "background_median": 0.7821518471042708,
+        "background_std": 0.4327580040969458,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "definition": "(peak - median(background)) / std(background)",
+        "window": "rectangular",
+        "search_range_hz": [
+          60000,
+          140000
+        ]
+      }
+    },
+    "production_verdict": {
+      "accepted": true,
+      "measured_if_hz": 100001.43817736674,
+      "snr": 422.7319948057882,
+      "local_if_prominence": 30.286384542149815,
+      "early_to_late_power_ratio": 546.7965958975713,
+      "window": "rectangular",
+      "broad_peak_normalized_residual": 0.0020401702986364433,
+      "frequency_estimator": "magnitude_lorentzian",
+      "snr_definition": "(peak - median(background)) / std(background)",
+      "background_median": 0.7821518471042708,
+      "background_std": 0.4327580040969458,
+      "background_min_hz": 150000.0,
+      "background_max_hz": 500000.0,
+      "fft_bin_hz": 7.62939453125,
+      "native_fft_bin_hz": 50.25125628140704,
+      "fitted_samples": 19900,
+      "crop_samples": 100,
+      "sample_rate_hz": 1000000.0,
+      "estimated_peak_bytes": 40948736
+    }
+  },
+  "same_samples_66_vs_7_65": {
+    "source": "Provided ADC arrays; no physical acquisition performed",
+    "calibration_channel": 0,
+    "threshold": 8.0,
+    "adc0": {
+      "legacy_hann_reference": {
+        "window": "Hann",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99983.21533203125,
+        "peak_height": 2.6083926153696373,
+        "background_median": 0.3409662305518077,
+        "background_std": 0.20693949994240646,
+        "peak_over_median": 7.6500027910339,
+        "baseline_subtracted_peak_over_magnitude_std": 10.95695304883253,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97976.6845703125
+          ],
+          [
+            101989.74609375,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "same_crop_rectangular": {
+        "window": "rectangular",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 22.106396619360716,
+        "background_median": 0.6086311983529805,
+        "background_std": 0.35303494320337836,
+        "peak_over_median": 36.32149761494799,
+        "baseline_subtracted_peak_over_magnitude_std": 60.894157461980136,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "uncropped_rectangular": {
+        "window": "rectangular",
+        "start_us": 0,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 20000,
+        "retained_duration_ms": 20.0,
+        "native_bin_hz": 50.0,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 23.409587686991788,
+        "background_median": 0.6267502807230241,
+        "background_std": 0.3516369033501909,
+        "peak_over_median": 37.35074144679489,
+        "baseline_subtracted_peak_over_magnitude_std": 64.79080320980877,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "measurement_notebook": {
+        "peak_khz": 100.0,
+        "fwhm_hz": 304.9279312284625,
+        "snr": 66.00008852512781,
+        "peak_at_boundary": false,
+        "usable": true,
+        "background_median": 0.5901027910198424,
+        "background_std": 0.32320963633443667,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "definition": "(peak - median(background)) / std(background)",
+        "window": "rectangular",
+        "search_range_hz": [
+          60000,
+          140000
+        ]
+      }
+    },
+    "adc1": {
+      "legacy_hann_reference": {
+        "window": "Hann",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99983.21533203125,
+        "peak_height": 2.6083926153696373,
+        "background_median": 0.3409662305518077,
+        "background_std": 0.20693949994240646,
+        "peak_over_median": 7.6500027910339,
+        "baseline_subtracted_peak_over_magnitude_std": 10.95695304883253,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97976.6845703125
+          ],
+          [
+            101989.74609375,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "same_crop_rectangular": {
+        "window": "rectangular",
+        "start_us": 100,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 19900,
+        "retained_duration_ms": 19.900000000000002,
+        "native_bin_hz": 50.25125628140704,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 22.106396619360716,
+        "background_median": 0.6086311983529805,
+        "background_std": 0.35303494320337836,
+        "peak_over_median": 36.32149761494799,
+        "baseline_subtracted_peak_over_magnitude_std": 60.894157461980136,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "uncropped_rectangular": {
+        "window": "rectangular",
+        "start_us": 0,
+        "sample_rate_hz": 1000000.0,
+        "samples": 20000,
+        "retained_samples": 20000,
+        "retained_duration_ms": 20.0,
+        "native_bin_hz": 50.0,
+        "fft_bin_hz": 7.62939453125,
+        "nfft": 131072,
+        "peak_hz": 99990.8447265625,
+        "peak_height": 23.409587686991788,
+        "background_median": 0.6267502807230241,
+        "background_std": 0.3516369033501909,
+        "peak_over_median": 37.35074144679489,
+        "baseline_subtracted_peak_over_magnitude_std": 64.79080320980877,
+        "guard_hz": 2000,
+        "background_ranges_hz": [
+          [
+            80001.8310546875,
+            97984.31396484375
+          ],
+          [
+            101997.37548828125,
+            119995.1171875
+          ]
+        ],
+        "interpolated_background_bins": 4718,
+        "note": "Zero-padded bins are correlated, not independent noise observations."
+      },
+      "measurement_notebook": {
+        "peak_khz": 100.0,
+        "fwhm_hz": 304.9279312284625,
+        "snr": 66.00008852512781,
+        "peak_at_boundary": false,
+        "usable": true,
+        "background_median": 0.5901027910198424,
+        "background_std": 0.32320963633443667,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "definition": "(peak - median(background)) / std(background)",
+        "window": "rectangular",
+        "search_range_hz": [
+          60000,
+          140000
+        ]
+      }
+    },
+    "production_verdict": {
+      "accepted": true,
+      "measured_if_hz": 99997.28723246937,
+      "snr": 66.00008852512781,
+      "local_if_prominence": 57.05722356838719,
+      "early_to_late_power_ratio": 3.2208991670823646,
+      "window": "rectangular",
+      "broad_peak_normalized_residual": 0.0190617863417399,
+      "frequency_estimator": "magnitude_lorentzian",
+      "snr_definition": "(peak - median(background)) / std(background)",
+      "background_median": 0.5901027910198424,
+      "background_std": 0.32320963633443667,
+      "background_min_hz": 150000.0,
+      "background_max_hz": 500000.0,
+      "fft_bin_hz": 7.62939453125,
+      "native_fft_bin_hz": 50.25125628140704,
+      "fitted_samples": 19900,
+      "crop_samples": 100,
+      "sample_rate_hz": 1000000.0,
+      "estimated_peak_bytes": 40948736
+    },
+    "synthetic_parameters": {
+      "t2star_ms": 1.7338542938232426,
+      "amplitude": 0.026998162269592285,
+      "noise_std": 0.005,
+      "duration_ms": 20,
+      "explanation": "Parameters selected to illustrate the numerical discrepancy; not a fit to measured data."
+    }
+  },
+  "opposite_phase_averages": {
+    "first": {
+      "window": "Hann",
+      "start_us": 100,
+      "sample_rate_hz": 1000000.0,
+      "samples": 20000,
+      "retained_samples": 19900,
+      "retained_duration_ms": 19.900000000000002,
+      "native_bin_hz": 50.25125628140704,
+      "fft_bin_hz": 7.62939453125,
+      "nfft": 131072,
+      "peak_hz": 99998.47412109375,
+      "peak_height": 595.7530565565082,
+      "background_median": 0.6963775976329613,
+      "background_std": 0.39403619035302395,
+      "peak_over_median": 855.5029032833864,
+      "baseline_subtracted_peak_over_magnitude_std": 1510.1574259606803,
+      "guard_hz": 2000,
+      "background_ranges_hz": [
+        [
+          80001.8310546875,
+          97991.943359375
+        ],
+        [
+          102005.0048828125,
+          119995.1171875
+        ]
+      ],
+      "interpolated_background_bins": 4718,
+      "note": "Zero-padded bins are correlated, not independent noise observations."
+    },
+    "second": {
+      "window": "Hann",
+      "start_us": 100,
+      "sample_rate_hz": 1000000.0,
+      "samples": 20000,
+      "retained_samples": 19900,
+      "retained_duration_ms": 19.900000000000002,
+      "native_bin_hz": 50.25125628140704,
+      "fft_bin_hz": 7.62939453125,
+      "nfft": 131072,
+      "peak_hz": 99998.47412109375,
+      "peak_height": 594.9360378314315,
+      "background_median": 0.7468542071829107,
+      "background_std": 0.3836000556468232,
+      "peak_over_median": 796.5892567914888,
+      "baseline_subtracted_peak_over_magnitude_std": 1548.9809630562534,
+      "guard_hz": 2000,
+      "background_ranges_hz": [
+        [
+          80001.8310546875,
+          97991.943359375
+        ],
+        [
+          102005.0048828125,
+          119995.1171875
+        ]
+      ],
+      "interpolated_background_bins": 4718,
+      "note": "Zero-padded bins are correlated, not independent noise observations."
+    },
+    "averaged": {
+      "window": "Hann",
+      "start_us": 100,
+      "sample_rate_hz": 1000000.0,
+      "samples": 20000,
+      "retained_samples": 19900,
+      "retained_duration_ms": 19.900000000000002,
+      "native_bin_hz": 50.25125628140704,
+      "fft_bin_hz": 7.62939453125,
+      "nfft": 131072,
+      "peak_hz": 117584.228515625,
+      "peak_height": 1.5969398979411746,
+      "background_median": 0.5054498194386561,
+      "background_std": 0.27096853443557384,
+      "peak_over_median": 3.1594430080412508,
+      "baseline_subtracted_peak_over_magnitude_std": 4.028106365840917,
+      "guard_hz": 2000,
+      "background_ranges_hz": [
+        [
+          80001.8310546875,
+          115577.69775390625
+        ],
+        [
+          119590.75927734375,
+          119995.1171875
+        ]
+      ],
+      "interpolated_background_bins": 4718,
+      "note": "Zero-padded bins are correlated, not independent noise observations."
+    }
+  },
+  "pll8_feedback": {
+    "pll_multi": 8.0,
+    "pass_index": 2,
+    "passes": 2,
+    "actual_tx_hz": 10000999.999805437,
+    "actual_lo_hz": 9900999.999805437,
+    "tx_field_mhz": 1.2501249999756796,
+    "rx_field_mhz": 1.2376249999756797,
+    "measured_if_hz": 99999.99882738685,
+    "correction_hz": 999.9998054368575,
+    "last_step_correction_hz": 999.9998054365278,
+    "converged": true,
+    "target_if_hz": 100000.0,
+    "tolerance_hz": 50.0,
+    "stage": "converged",
+    "frequency_source": "commanded; not hardware readback",
+    "assumptions": "Single externally calibrated excitation; flip angle is not inferred from section type. Real-signal IF sign and anti-aliasing require receiver calibration and near-resonance prior knowledge.",
+    "snr": 6343.822356673173,
+    "local_if_prominence": 253.43281065313226,
+    "early_to_late_power_ratio": 1789.5199454359254,
+    "window": "rectangular",
+    "broad_peak_normalized_residual": null,
+    "frequency_estimator": "log_parabolic",
+    "snr_definition": "(peak - median(background)) / std(background)",
+    "background_median": 0.6049516338327756,
+    "background_std": 0.3053409523958978,
+    "background_min_hz": 150000.0,
+    "background_max_hz": 500000.0,
+    "fft_bin_hz": 7.62939453125,
+    "native_fft_bin_hz": 50.25125628140704,
+    "fitted_samples": 19900,
+    "crop_samples": 100,
+    "sample_rate_hz": 1000000.0,
+    "estimated_peak_bytes": 40948736,
+    "if_error_hz": -0.001172613148810342,
+    "history": [
+      {
+        "pll_multi": 8.0,
+        "pass_index": 1,
+        "passes": 1,
+        "actual_tx_hz": 10000000.0,
+        "actual_lo_hz": 9900000.0,
+        "tx_field_mhz": 1.25,
+        "rx_field_mhz": 1.2375,
+        "measured_if_hz": 100999.99980543653,
+        "correction_hz": 0.0,
+        "last_step_correction_hz": 0.0,
+        "converged": false,
+        "target_if_hz": 100000.0,
+        "tolerance_hz": 50.0,
+        "stage": "measured",
+        "frequency_source": "commanded; not hardware readback",
+        "assumptions": "Single externally calibrated excitation; flip angle is not inferred from section type. Real-signal IF sign and anti-aliasing require receiver calibration and near-resonance prior knowledge.",
+        "snr": 6192.911563158819,
+        "local_if_prominence": 251.6081475298099,
+        "early_to_late_power_ratio": 1736.0583351044972,
+        "window": "rectangular",
+        "broad_peak_normalized_residual": null,
+        "frequency_estimator": "log_parabolic",
+        "snr_definition": "(peak - median(background)) / std(background)",
+        "background_median": 0.6077514157417836,
+        "background_std": 0.3106661748685245,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "fft_bin_hz": 7.62939453125,
+        "native_fft_bin_hz": 50.25125628140704,
+        "fitted_samples": 19900,
+        "crop_samples": 100,
+        "sample_rate_hz": 1000000.0,
+        "estimated_peak_bytes": 40948736,
+        "if_error_hz": 999.9998054365278
+      },
+      {
+        "pll_multi": 8.0,
+        "pass_index": 2,
+        "passes": 2,
+        "actual_tx_hz": 10000999.999805437,
+        "actual_lo_hz": 9900999.999805437,
+        "tx_field_mhz": 1.2501249999756796,
+        "rx_field_mhz": 1.2376249999756797,
+        "measured_if_hz": 99999.99882738685,
+        "correction_hz": 999.9998054368575,
+        "last_step_correction_hz": 999.9998054365278,
+        "converged": false,
+        "target_if_hz": 100000.0,
+        "tolerance_hz": 50.0,
+        "stage": "measured",
+        "frequency_source": "commanded; not hardware readback",
+        "assumptions": "Single externally calibrated excitation; flip angle is not inferred from section type. Real-signal IF sign and anti-aliasing require receiver calibration and near-resonance prior knowledge.",
+        "snr": 6343.822356673173,
+        "local_if_prominence": 253.43281065313226,
+        "early_to_late_power_ratio": 1789.5199454359254,
+        "window": "rectangular",
+        "broad_peak_normalized_residual": null,
+        "frequency_estimator": "log_parabolic",
+        "snr_definition": "(peak - median(background)) / std(background)",
+        "background_median": 0.6049516338327756,
+        "background_std": 0.3053409523958978,
+        "background_min_hz": 150000.0,
+        "background_max_hz": 500000.0,
+        "fft_bin_hz": 7.62939453125,
+        "native_fft_bin_hz": 50.25125628140704,
+        "fitted_samples": 19900,
+        "crop_samples": 100,
+        "sample_rate_hz": 1000000.0,
+        "estimated_peak_bytes": 40948736,
+        "if_error_hz": -0.001172613148810342
+      }
+    ]
+  }
+}

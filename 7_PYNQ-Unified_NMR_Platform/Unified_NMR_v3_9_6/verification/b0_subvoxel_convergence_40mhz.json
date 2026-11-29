@@ -1,0 +1,25 @@
+{
+  "noise_disabled": true,
+  "converged": false,
+  "note": "Resolution comparison only; no quantitative map accuracy certified.",
+  "rows": [
+    {
+      "subvoxel_factor": 32,
+      "kspace_norm": 0.007601690926241694,
+      "relative_change_from_previous": null,
+      "max_neighbor_phase_bound_rad": 2.1610179246693195
+    },
+    {
+      "subvoxel_factor": 64,
+      "kspace_norm": 0.007594996959203674,
+      "relative_change_from_previous": 0.08564622240863395,
+      "max_neighbor_phase_bound_rad": 1.0806974205361122
+    },
+    {
+      "subvoxel_factor": 128,
+      "kspace_norm": 0.00760212173590624,
+      "relative_change_from_previous": 0.0270372115709794,
+      "max_neighbor_phase_bound_rad": 0.5403638092690504
+    }
+  ]
+}

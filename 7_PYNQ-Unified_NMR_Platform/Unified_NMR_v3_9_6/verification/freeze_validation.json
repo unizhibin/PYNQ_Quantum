@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-17",
+  "command": "python -m pytest Unified_NMR_v3_8/tests -q",
+  "passed": 54,
+  "warnings": 44,
+  "elapsed_seconds": 127.11,
+  "warning_summary": "Existing ipywidgets/traitlets deprecated Layout arguments: flex_wrap and border_radius.",
+  "fpga_tested": false
+}

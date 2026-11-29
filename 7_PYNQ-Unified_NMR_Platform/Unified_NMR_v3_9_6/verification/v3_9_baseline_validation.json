@@ -1,0 +1,7 @@
+{
+  "stage": "namespace-only fork before PulseGen migration",
+  "passed": 54,
+  "warnings": 44,
+  "elapsed_seconds": 123.89,
+  "fpga_tested": false
+}

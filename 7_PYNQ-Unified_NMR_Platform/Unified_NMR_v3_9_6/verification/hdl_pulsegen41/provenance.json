@@ -1,0 +1,33 @@
+{
+  "software_source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\MultiChannel_Design\\PYNQ_software\\Unified_NMR_GUI_v4_1",
+  "project": "C:\\Users\\ac148126\\Documents\\ChatGPT\\MultiChannel_Design\\Vivado_Proj\\Unified_NMR_v2.0",
+  "imported_source_sha256": {
+    "fpga_mri.py": "92ebd7c039d2f27bfa0dfbd71b4c53c36c8a30994f7d771f50da010200bfc939",
+    "core_api.py": "fcede552134eca790f36307b9265a1b3a936c41003e8c09e4af5091696b8a8a2",
+    "mri_overlay.py": "cfa56f59e479849eab34f531fe66f43fae6302afc520396920ec236c8ad15a19",
+    "gui_sequence_panel.py": "d3bae0ddba3569d9da470b0e468f3f01676383932ff56bdc0929725f0720b5f7"
+  },
+  "source_snapshot_sha256": {
+    "4910/hdl/fpga_pulse_generator_v1_0.vhd": "81d2458ff28ee4539ed4761954c8581f66849d79b794546bd0cb1fdc966e0eb6",
+    "4910/hdl/fpga_pulse_generator_v1_0_S00_AXI.vhd": "daa1f9e1a5ee22d25942a5a304a4e49e43d650a1f31736524582fd4c5f9fdfe8",
+    "4910/src/fpga_pulse_counter.vhd": "8c055c9105b0f7120400436ebf0e4bd5b589c554a0767da56530e00f8089ff9e",
+    "4910/src/fpga_pulse_gen.vhd": "6a84b274c2155858908e804678a9d643569d74716b604b56f74ab2cac2c5de52",
+    "4910/src/fpga_pulse_gen_cu.vhd": "fb12f649695656d5f304ca8fec7d21be5d4009c761490132a43fdeb11bd3a1c0",
+    "4910/src/fpga_pulse_gen_pkg.vhd": "7a17d6d9537a56008ad23c5d43ef337d0e1f200c961e2a09a4ae641ec9c4bdcd",
+    "4910/src/fpga_pulse_gen_top.vhd": "ba6f201f049f22b4d5e5077386b391386a10da599c8a6cf17085f63b507cc1b9",
+    "4910/src/fpga_pulse_mem.vhd": "43c809202297a36133287ed166f3f3ce632e17942a7c25607b6cc975af11da3c",
+    "4910/src/fpga_pulse_timer.vhd": "4497e9d7340915a67f67dfd99e2c8172886729d206194365c281c00ff4cf7abe",
+    "fa91/hdl/fpga_gradient_driver_v1_0_S00_AXI.vhd": "382c6dfc2a7fff866f76bee6767c266e4eaab6fed35a91be438c100cfc121f3b",
+    "fa91/hdl/fpga_gradient_pmod_da4.vhd": "d162ce2eb917b92e6fd51c15320b00b7225aae9f9515acce41e7dbb5caac486a",
+    "fa91/hdl/fpga_mri_gradient_control_v1_0.vhd": "b66362424987749c64d44c1cb1000172c7267ee63f5fbde48a46b7715afbd973",
+    "fa91/hdl/fpga_pmod_da4.vhd": "69f5d42c5f3ab5ad57ee778363848a812d039f5107f2f3a3cb9a91acd421ec73"
+  },
+  "test_source_sha256": "4dd4deb6280f04cb2b0df01e9d2e86959543b776c62c45bcd2dc616615e030b8",
+  "migration_choices": [
+    "Preserved v3.8 quick-config RF/FID defaults and tracing arm-mode setup.",
+    "Preserved v3.8 shim strategy, TR, stop/zero, acceptance and reconstruction implementation.",
+    "Normalized inactive legacy sequence fields; archived incompatible sequences with exact reasons.",
+    "Imported host PG4.1 contract tests; adjusted namespace and bundle enumeration, retained notebook outputs.",
+    "Existing archived bit/hwh copied and verified; no synthesis, FPGA download or acquisition performed."
+  ]
+}

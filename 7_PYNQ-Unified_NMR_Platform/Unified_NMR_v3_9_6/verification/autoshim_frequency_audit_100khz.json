@@ -1,0 +1,415 @@
+{
+  "scope": "Non-B0 Auto-Shim read-only frequency audit. Only this verification JSON was written; no strategy, DDS scaling, sequence or hardware behavior changed.",
+  "target_measured_IF_Hz": 100000,
+  "frequency_tracking_implemented": false,
+  "hardware_connected": false,
+  "measured_hardware_IF_Hz": null,
+  "conclusions": [
+    "No current automatic TX resonance calibration or RX IF tracking exists in the built-in Golden Section, Nelder-Mead or bounded Bayesian acquisition path.",
+    "A 100 kHz spectral display/search anchor does not set the real mixdown center. Existing defaults do not establish measured 100000 Hz IF.",
+    "Shim changes can shift the sample mean B0 as well as spatial homogeneity. Translation-invariant T2*/linewidth scores do not enforce the IF center.",
+    "Raw real ch0 spectra lose sideband sign and can alias. Nyquist alone cannot prove the unaliased physical IF or the needed tuning direction.",
+    "Inferred/recommended future tuning must first calibrate the physical TX and LO gains and sideband; do not change the legacy DDS factor-of-two from this audit alone."
+  ],
+  "dds_arithmetic": {
+    "formula": "f_DDS = PINC * 250000000 / 2**32",
+    "words_per_input_MHz": 34359600,
+    "digital_Hz_per_input_MHz": 1999991.9459223747,
+    "DDS_word_resolution_Hz": 0.05820766091346741,
+    "factor_relative_to_input_field_Hz": 1.9999919459223747,
+    "examples": [
+      {
+        "name": "quick_config_defaults",
+        "tx_field_MHz": 4.999376115,
+        "rx_field_MHz": 4.989376115,
+        "field_difference_Hz": 9999.999999999787,
+        "tx_dds_word": 171776563,
+        "rx_dds_word": 171432967,
+        "digital_dds_tx_Hz": 9998711.931984872,
+        "digital_dds_rx_Hz": 9978712.012525648,
+        "digital_dds_difference_Hz": 19999.919459223747,
+        "physical_IF_Hz": null
+      },
+      {
+        "name": "bundled_FID_active_sections",
+        "tx_field_MHz": 7.62,
+        "rx_field_MHz": 7.62,
+        "field_difference_Hz": 0.0,
+        "tx_dds_word": 261820152,
+        "rx_dds_word": 261820152,
+        "digital_dds_tx_Hz": 15239938.627928495,
+        "digital_dds_rx_Hz": 15239938.627928495,
+        "digital_dds_difference_Hz": 0.0,
+        "physical_IF_Hz": null
+      },
+      {
+        "name": "illustrative_nominal_100kHz_field_difference",
+        "tx_field_MHz": 10.0,
+        "rx_field_MHz": 9.9,
+        "field_difference_Hz": 99999.99999999965,
+        "tx_dds_word": 343596000,
+        "rx_dds_word": 340160040,
+        "digital_dds_tx_Hz": 19999919.459223747,
+        "digital_dds_rx_Hz": 19799920.26463151,
+        "digital_dds_difference_Hz": 199999.19459223747,
+        "physical_IF_Hz": null
+      }
+    ],
+    "physical_mapping": "Unknown. Analog-chip divide-by-two is plausible but is not established by the available software/HDL bitfield definitions. No board IF measurement was made."
+  },
+  "chip_SPI_evidence": {
+    "object_default_raw_codes": {
+      "pll_prescaler": 2,
+      "N_divider": 0,
+      "prescaler_tx_logic": 3
+    },
+    "encoded_width_bits": {
+      "pll_prescaler": 2,
+      "N_divider": 5,
+      "prescaler_tx_logic": 2
+    },
+    "physical_ratio_decode_available": false,
+    "automatic_SPI_application_on_init": false,
+    "note": "SPI read helpers read AXI shadow/config registers, not the physical analog LO frequency."
+  },
+  "synthetic_physics_check": {
+    "fs_Hz": 1000000,
+    "sample_count": 20000,
+    "T2star_truth_ms": 4,
+    "analysis_start_us": 100,
+    "model": "exp(-t/0.004)*cos(2*pi*carrier*t+0.5), noiseless, with identical amplitude and decay at every carrier",
+    "measurements": [
+      {
+        "injected_carrier_Hz": 10000.0,
+        "detected_analysis_peak_Hz": 9998.747808665163,
+        "T2star_ms": 3.9974053635482147,
+        "FWHM_Hz": 79.6574617389324,
+        "area_mV_ms": 3.8705431952230325
+      },
+      {
+        "injected_carrier_Hz": 79321.0,
+        "detected_analysis_peak_Hz": 79320.06010518406,
+        "T2star_ms": 4.000197234734684,
+        "FWHM_Hz": 79.7803436589893,
+        "area_mV_ms": 3.8742165303082503
+      },
+      {
+        "injected_carrier_Hz": 100000.0,
+        "detected_analysis_peak_Hz": 100000.0,
+        "T2star_ms": 4.000474113585277,
+        "FWHM_Hz": 79.74651368297054,
+        "area_mV_ms": 3.8739552121551752
+      },
+      {
+        "injected_carrier_Hz": 103000.0,
+        "detected_analysis_peak_Hz": 102998.99824693213,
+        "T2star_ms": 4.000017297167425,
+        "FWHM_Hz": 79.7905360385339,
+        "area_mV_ms": 3.874544074849764
+      }
+    ],
+    "interpretation": "All four carriers produce ~4 ms T2* and ~79.8 Hz FWHM without any frequency write. These metrics therefore do not independently force 100 kHz IF. This is a software simulation, not a hardware calibration."
+  },
+  "followup_design_not_implemented": [
+    "Calibrate physical TX-field-to-RF gain, RX-field-to-LO gain, sideband sign and LO-control slope using known settings/measurements; verify alias-free ADC sampling and receiver passband.",
+    "For each candidate: write shim DACs -> settle -> short calibration FID -> estimate IF center with confidence and branch tracking -> adjust TX resonance center and RX LO -> verify measured IF approximately 100000 Hz -> acquire scoring FID.",
+    "For calibrated lower-side LO: f_res=f_LO+f_IF; set TX=f_res and LO=f_res-100000 Hz. For upper-side LO: f_res=f_LO-f_IF and LO=f_res+100000 Hz. Convert these physical targets through separately calibrated gains; do not infer sign from abs(rfft).",
+    "Apply changes to a runtime sequence copy and program/readback all relevant section DDS words while preserving intentional inter-section offsets. Keep all averages at one frequency setting and preserve phase-reset semantics.",
+    "Log measured IF, TX/LO targets, read-back DDS words, confidence and final applied frequencies together with DACs. Treat failed calibration as invalid candidate, not an improved homogeneity score.",
+    "Expose any future tracking/tolerance policy explicitly; this audit does not enable tracking or silently alter user-loaded sequences."
+  ],
+  "evidence": [
+    {
+      "path": "src_v3_9/app.py",
+      "line": 440,
+      "matching_lines": [
+        440
+      ],
+      "source": "def _run_experiment_for_shim(averages, stop_flag, sequence=None, *, fid_only=False, tr_ms=1000.0):",
+      "finding": "Uses loaded or supplied sequence unchanged; no spectral frequency correction before acquisition.",
+      "source_sha256": "b37042750306f938b95c1f4f2cab502f08fcceded4a91db256d365fa3990c37e"
+    },
+    {
+      "path": "src_v3_9/app.py",
+      "line": 461,
+      "matching_lines": [
+        461
+      ],
+      "source": "def _run_fid_for_shim(averages, stop_flag, *, tr_ms=1000.0):",
+      "finding": "Delegates to same acquisition path; only requires a single RX window.",
+      "source_sha256": "b37042750306f938b95c1f4f2cab502f08fcceded4a91db256d365fa3990c37e"
+    },
+    {
+      "path": "src_v3_9/app.py",
+      "line": 265,
+      "matching_lines": [
+        265
+      ],
+      "source": "def run_api_sequence(",
+      "finding": "Supports optional sequence_transform, but Auto-Shim does not supply a frequency transform.",
+      "source_sha256": "b37042750306f938b95c1f4f2cab502f08fcceded4a91db256d365fa3990c37e"
+    },
+    {
+      "path": "src_v3_9/shim_strategy.py",
+      "line": 267,
+      "matching_lines": [
+        267
+      ],
+      "source": "def acquire_fid(self, *, averages=1, tr_ms=None):",
+      "finding": "Context exposes acquisition and DAC control, no automatic resonance/IF tracking API.",
+      "source_sha256": "e03922b9d2cb7525780761cedd10476877e5ac1a62e30db40343c6c0d4899161"
+    },
+    {
+      "path": "src_v3_9/shim_strategies/_t2star.py",
+      "line": 58,
+      "matching_lines": [
+        58
+      ],
+      "source": "def measure(self, channels):",
+      "finding": "Measures objective from ch0; no RF/LO frequency write.",
+      "source_sha256": "6fe436a18e36e8abe7700f32d8f935ed2fa6f11945f474ce03d814c4acd91b7c"
+    },
+    {
+      "path": "src_v3_9/shim_strategies/_t2star.py",
+      "line": 29,
+      "matching_lines": [
+        29
+      ],
+      "source": "'peak_hz': {'type': 'float', 'default': 0.0, 'min': 0, 'unit': 'Hz',",
+      "finding": "Default 0 selects a spectral peak automatically, without changing hardware LO.",
+      "source_sha256": "6fe436a18e36e8abe7700f32d8f935ed2fa6f11945f474ce03d814c4acd91b7c"
+    },
+    {
+      "path": "src_v3_9/shim_algorithms.py",
+      "line": 57,
+      "matching_lines": [
+        57
+      ],
+      "source": "def _fid_envelope(fid):",
+      "finding": "Hilbert magnitude envelope removes carrier phase for T2* and area; does not center physical IF.",
+      "source_sha256": "c9ceca824c514bc0227d0d6bd2fc96a7bf2e16da1a5411e47a78f5147d575605"
+    },
+    {
+      "path": "src_v3_9/shim_algorithms.py",
+      "line": 73,
+      "matching_lines": [
+        73
+      ],
+      "source": "def _absorption_peak(fid, fs_hz, peak_hz, peak_span_hz):",
+      "finding": "FFT peak search returns an analysis peak only.",
+      "source_sha256": "c9ceca824c514bc0227d0d6bd2fc96a7bf2e16da1a5411e47a78f5147d575605"
+    },
+    {
+      "path": "src_v3_9/shim_algorithms.py",
+      "line": 300,
+      "matching_lines": [
+        300
+      ],
+      "source": "anchor_freq: float = 100e3,",
+      "finding": "Legacy CZT analysis anchor, not hardware target; no call sites in active built-in strategies.",
+      "source_sha256": "c9ceca824c514bc0227d0d6bd2fc96a7bf2e16da1a5411e47a78f5147d575605"
+    },
+    {
+      "path": "src_v3_9/gui_shim_panel.py",
+      "line": 561,
+      "matching_lines": [
+        561
+      ],
+      "source": "reference = peak",
+      "finding": "Before acceptance peak becomes the After search reference; default +/-5 kHz can miss a larger drift.",
+      "source_sha256": "9a0d503dbc3e993899d2f65954c3a9c568e1a471f08397a58266d916a70d9c65"
+    },
+    {
+      "path": "src_v3_9/gui_sequence_panel.py",
+      "line": 334,
+      "matching_lines": [
+        334
+      ],
+      "source": "self.qc_f_tx = widgets.FloatText(value=4.999376115, description='f_TX (MHz):', layout=lyt, style=sty)",
+      "finding": "Quick Config default TX field.",
+      "source_sha256": "3dc32735681f54ebcc6838ea40fce0ca7a89d2c7d8205657d0415d696376ec5a"
+    },
+    {
+      "path": "src_v3_9/gui_sequence_panel.py",
+      "line": 335,
+      "matching_lines": [
+        335
+      ],
+      "source": "self.qc_f_rx = widgets.FloatText(value=4.989376115, description='f_RX (MHz):', layout=lyt, style=sty)",
+      "finding": "Quick Config default RX field; only 10 kHz lower than TX.",
+      "source_sha256": "3dc32735681f54ebcc6838ea40fce0ca7a89d2c7d8205657d0415d696376ec5a"
+    },
+    {
+      "path": "src_v3_9/Sequences/FID.txt",
+      "line": 82,
+      "matching_lines": [
+        82
+      ],
+      "source": "\"TX\": {",
+      "finding": "Bundled template TX section ch0 = 7.62 MHz.",
+      "source_sha256": "43c90d279497c21736dd5418050d14a544dd2f5d6d8e140ccdf8d398e57b7aa4"
+    },
+    {
+      "path": "src_v3_9/Sequences/FID.txt",
+      "line": 118,
+      "matching_lines": [
+        118
+      ],
+      "source": "\"RX\": {",
+      "finding": "Bundled template RX section ch1 = 7.62 MHz; equal active fields.",
+      "source_sha256": "43c90d279497c21736dd5418050d14a544dd2f5d6d8e140ccdf8d398e57b7aa4"
+    },
+    {
+      "path": "src_v3_9/fpga_mri.py",
+      "line": 93,
+      "matching_lines": [
+        93
+      ],
+      "source": "FREQUENCY_WORDS_PER_MHZ = 100 * 171798 * 2",
+      "finding": "Legacy DDS conversion multiplier retained unchanged.",
+      "source_sha256": "99e5c721c89d09bd8a505183c8c813139b70e1bf615337a7d78537b5d0062718"
+    },
+    {
+      "path": "src_v3_9/fpga_mri.py",
+      "line": 191,
+      "matching_lines": [
+        191
+      ],
+      "source": "word = int(frequency * FREQUENCY_WORDS_PER_MHZ)",
+      "finding": "Each section frequency becomes an integer DDS phase increment.",
+      "source_sha256": "99e5c721c89d09bd8a505183c8c813139b70e1bf615337a7d78537b5d0062718"
+    },
+    {
+      "path": "src_v3_9/core_api.py",
+      "line": 453,
+      "matching_lines": [
+        453
+      ],
+      "source": "def program_pulse_generator(hw, seq_dict: dict, runtime_tmp_dir: str):",
+      "finding": "Correct future tuning path is compile/program/readback a runtime sequence, not mutate GUI labels.",
+      "source_sha256": "71cce598e2be2e4d4d239d90225df0d2c68233a44aac25d81344402f839b3344"
+    },
+    {
+      "path": "verification/hdl_pulsegen41/4910/src/fpga_pulse_gen_cu.vhd",
+      "line": 597,
+      "matching_lines": [
+        597
+      ],
+      "source": "config_dds_data_ch0\t\t\t\t<= phase_ch0 & frequency_ch0;",
+      "finding": "DDS ch0 CONFIG concatenates phase and frequency unchanged.",
+      "source_sha256": "fb12f649695656d5f304ca8fec7d21be5d4009c761490132a43fdeb11bd3a1c0"
+    },
+    {
+      "path": "verification/hdl_pulsegen41/4910/src/fpga_pulse_gen_cu.vhd",
+      "line": 598,
+      "matching_lines": [
+        598
+      ],
+      "source": "config_dds_data_ch1\t\t\t\t<= phase_ch1 & frequency_ch1;",
+      "finding": "DDS ch1 CONFIG concatenates phase and frequency unchanged.",
+      "source_sha256": "fb12f649695656d5f304ca8fec7d21be5d4009c761490132a43fdeb11bd3a1c0"
+    },
+    {
+      "path": "src_v3_9/Unified_NMR_v2.0.hwh",
+      "line": 2474,
+      "matching_lines": [
+        2474,
+        2704
+      ],
+      "source": "<PARAMETER NAME=\"DDS_Clock_Rate\" VALUE=\"250\"/>",
+      "finding": "Both DDS compilers are configured for 250 MHz.",
+      "source_sha256": "9f9331ec6257cc374685848422d9e6bef21c85e4b7965e7cd93e83a1b38af769"
+    },
+    {
+      "path": "src_v3_9/Unified_NMR_v2.0.hwh",
+      "line": 2482,
+      "matching_lines": [
+        2482,
+        2712
+      ],
+      "source": "<PARAMETER NAME=\"Phase_Width\" VALUE=\"32\"/>",
+      "finding": "Both DDS phase accumulators are 32 bits.",
+      "source_sha256": "9f9331ec6257cc374685848422d9e6bef21c85e4b7965e7cd93e83a1b38af769"
+    },
+    {
+      "path": "src_v3_9/Unified_NMR_v2.0.hwh",
+      "line": 2890,
+      "matching_lines": [
+        2890
+      ],
+      "source": "<PORT DIR=\"I\" NAME=\"i_mux\" SIGIS=\"undef\" SIGNAME=\"fpga_pulse_generator_0_o_mux_ch\">",
+      "finding": "Pulse-generator mux selects DDS output for the shared DAC path.",
+      "source_sha256": "9f9331ec6257cc374685848422d9e6bef21c85e4b7965e7cd93e83a1b38af769"
+    },
+    {
+      "path": "src_v3_9/mri_overlay.py",
+      "line": 252,
+      "matching_lines": [
+        252
+      ],
+      "source": "self.pll_prescaler         = 2",
+      "finding": "SPI object defaults encode PLL prescaler=2, N_divider=0, TX logic prescaler=3; these are raw bitfield codes, not documented physical divider ratios.",
+      "source_sha256": "3672b7b85c3d3d57f4480b13b645909768126a5c1c933877aa16d5fad060c43b"
+    },
+    {
+      "path": "src_v3_9/mri_overlay.py",
+      "line": 334,
+      "matching_lines": [
+        334
+      ],
+      "source": "def spi_write_prescaler_pll(self, val):",
+      "finding": "Raw SPI field write; no decoded mapping from code to RF/LO output frequency.",
+      "source_sha256": "3672b7b85c3d3d57f4480b13b645909768126a5c1c933877aa16d5fad060c43b"
+    },
+    {
+      "path": "src_v3_9/mri_overlay.py",
+      "line": 340,
+      "matching_lines": [
+        340
+      ],
+      "source": "def spi_write_prescaler_tx_logic(self, val):",
+      "finding": "Raw TX prescaler field write; cannot prove an analog divide-by-two relationship.",
+      "source_sha256": "3672b7b85c3d3d57f4480b13b645909768126a5c1c933877aa16d5fad060c43b"
+    },
+    {
+      "path": "src_v3_9/mri_overlay.py",
+      "line": 560,
+      "matching_lines": [
+        560
+      ],
+      "source": "# self.spi.spi_init_cmd()",
+      "finding": "Automatic SPI/PLL application is disabled; object defaults do not prove current chip configuration.",
+      "source_sha256": "3672b7b85c3d3d57f4480b13b645909768126a5c1c933877aa16d5fad060c43b"
+    },
+    {
+      "path": "src_v3_9/gui_hardware_panel.py",
+      "line": 185,
+      "matching_lines": [
+        185
+      ],
+      "source": "spi.pll_prescaler = _spi[0].value",
+      "finding": "Manual Send SPI Config uses current GUI raw prescaler settings.",
+      "source_sha256": "c59e7f77b6ccc688ff468e643d82e3a57c6660f615e33fdb4d08dc93e131e305"
+    },
+    {
+      "path": "tests/test_shim.py",
+      "line": 22,
+      "matching_lines": [
+        22,
+        36,
+        351,
+        354
+      ],
+      "source": "fid = np.exp(-t / (t2_ms * 1e-3)) * np.cos(2 * np.pi * 79_321 * t + 0.5)",
+      "finding": "79.321 kHz is a synthetic unit-test carrier, not measured hardware IF.",
+      "source_sha256": "1c70228aa70f91b24903299e3fc72928f17d69e83c7aab0f9606be3c94e72a65"
+    }
+  ],
+  "primary_reference": {
+    "title": "AMD DDS Compiler PG141 phase increment",
+    "url": "https://docs.amd.com/r/en-US/pg141-dds-compiler/Phase-Increment"
+  },
+  "audited_at_utc": "2026-11-17T02:30:03.660979+00:00",
+  "historical_snapshot": true,
+  "snapshot_phase": "Before pll_multi and measured-100kHz Auto-Shim calibration implementation. Source hashes and original findings below are preserved as pre-change evidence; they do not describe the subsequently implemented capability."
+}

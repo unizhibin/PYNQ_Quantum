@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.858" timestamp="2026-11-17T11:34:14.022051+01:00" hostname="iis-pc219"><testcase classname="tests.test_shim_rounds" name="test_bayesian_gp_observations_reset_each_round" time="0.431" /></testsuite></testsuites>

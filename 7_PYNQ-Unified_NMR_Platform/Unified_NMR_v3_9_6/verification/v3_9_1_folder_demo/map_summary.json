@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "valid_pixels": 88,
+    "mean_hz": 0.00861180028088494,
+    "std_hz": 104.279164501623,
+    "peak_to_peak_hz": 377.41255855197386,
+    "plane_offset_hz": 0.5454360701147881,
+    "slope_x_hz_per_mm": 66.76774785928343,
+    "slope_y_hz_per_mm": -45.55845047608787,
+    "residual_std_hz": 20.338218088496323,
+    "encoding_condition": 1.0044996695360235,
+    "near_wrap_fraction": 0.0,
+    "noise_sigma_echo1": 0.04707665110969521,
+    "noise_sigma_echo2": 0.047813428751509054,
+    "valid_map": true,
+    "quality_status": "signal_valid_geometry_unverified"
+  },
+  "annotations": [
+    "2D non-slice-selective projection along Z; not a slice or FASTMAP",
+    "Phase difference uses programmed TE spacing 0.2 ms; unaliased principal interval \u00b12.5e+03 Hz.",
+    "Sample times use dwell-interval centers; actual receiver first-sample latency must be calibrated before hardware interpretation.",
+    "Both echoes pass magnitude and SNR \u2265 5 gates. Noise uses robust complex-image differences; sharp phase structure can conservatively reduce the mask.",
+    "No absolute phase unwrapping: fields outside that interval can alias even without a visible discontinuity.",
+    "ROI: 88 pixels; B0 SD 104 Hz; peak-to-peak 377 Hz.",
+    "Plane slope X/Y = 66.8/-45.6 Hz/mm; residual SD 20.3 Hz.",
+    "Slopes describe the measured field, not shim DAC corrections; a measured shim response matrix is required.",
+    "Same-polarity readouts share encoding. Off-resonance during readout can still distort the projected map.",
+    "Paired independent excitations require phase coherence and field stability: a 1 degree inter-scan phase error biases this map by 13.9 Hz.",
+    "Every actual file trajectory and RF/receiver contract was checked against the reconstruction grid. Original edited sections and durations remain in acquired_sequences; the plan is the equivalent decoding contract.",
+    "Per-file local simulation: ideal RF, no T1 saturation or receiver nonidealities; subvoxel convergence is not certified. Signal-gate validity does not independently certify spatial accuracy."
+  ],
+  "data_source": "simulation",
+  "shim_correction_applied": false
+}

@@ -1,0 +1,39 @@
+{
+  "version": "3.9.4",
+  "date": "2026-11-29",
+  "board_tested": false,
+  "full_suite_passed": 453,
+  "final_controls_recheck_passed": 22,
+  "test_reports": [
+    "v3_9_4_release_tests.xml",
+    "v3_9_4_final_controls_tests.xml"
+  ],
+  "evidence": {
+    "rounds": "verification/v3_9_4_rounds_validation.json",
+    "folder": "verification/v3_9_4_folder_validation.json",
+    "memory": "verification/v3_9_4_memory_validation.json"
+  },
+  "preserved_archives": {
+    "Unified_NMR_v3_8_FPGA_Demo.zip": "1ceedd27ed193ddcd02f5255ee1bf63b7fe93159a12b7968c55ed306126f12a8",
+    "Unified_NMR_v3_8_frozen_2026-11-17.zip": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e",
+    "Unified_NMR_v3_9_3.9.0_2026-11-17.zip": "aa110c3ede57ddcb1a1948acfee8106f82c8682306a79dcddfefa7b58e3dc9fa",
+    "Unified_NMR_v3_9_3.9.1_2026-11-17.zip": "1d13448a31d85900f9f6a34d5414e57f8b5275d62993c7db1c4dbadbafa1cb6b",
+    "Unified_NMR_v3_9_3.9.2_2026-11-17.zip": "58f081c2784ec91592b1aab94d1557f02d054936b3fdadd054934985c3f7df88",
+    "Unified_NMR_v3_9_3.9.3_2026-11-17.zip": "e75b27c0a5918d5578b1377b8f7e7fcb5fdf5ce80bad2441219860326a43376d"
+  },
+  "python_syntax_minimum": "3.10",
+  "overlay_hashes_verified": true,
+  "changes": [
+    "Unified toolbox/Auto-Shim FID SNR without Hann window",
+    "Prompt SNR threshold and explicit noise range; Golden channel rollback/lock",
+    "Joint strategies stop on low SNR; Stop holds commands; Reset writes all eight zeros",
+    "Apply historical best full DAC vector and synchronize display",
+    "Main GUI plus measurement API notebook",
+    "Hardware Sampling time-display points: default 8000, bounded 2–100000"
+  ],
+  "limitations": [
+    "No physical FPGA execution or DAC readback",
+    "B0 main GUI uses local simulation; no calibrated live complex receiver installed",
+    "Host memory lifecycle checks do not certify ZCU104 runtime memory"
+  ]
+}

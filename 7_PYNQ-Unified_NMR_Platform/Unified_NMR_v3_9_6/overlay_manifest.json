@@ -1,0 +1,14 @@
+{
+  "project": "Unified_NMR_v2.0",
+  "pulse_generator_vlnv": "uni-stuttgart.de:user:fpga_pulse_generator:4.1",
+  "artifacts": {
+    "bit": {
+      "source": "Vivado_Proj\\Unified_NMR_v2.0\\Unified_NMR_v2.0.runs\\impl_1\\Unified_NMR_v1_0_wrapper.bit",
+      "sha256": "5060ab48099e2484811cf159c00ba193c98fff91612272d7bb6bf0dec9e4e668"
+    },
+    "hwh": {
+      "source": "Vivado_Proj\\Unified_NMR_v2.0\\Unified_NMR_v2.0.gen\\sources_1\\bd\\Unified_NMR_v1_0\\hw_handoff\\Unified_NMR_v1_0.hwh",
+      "sha256": "9f9331ec6257cc374685848422d9e6bef21c85e4b7965e7cd93e83a1b38af769"
+    }
+  }
+}

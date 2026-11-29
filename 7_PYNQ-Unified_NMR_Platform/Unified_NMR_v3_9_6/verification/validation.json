@@ -1,0 +1,30 @@
+{
+  "software": "3.8.0",
+  "top_level_tabs": [
+    "Experiment Console",
+    "MRI Post-processing"
+  ],
+  "bundled_groups": 6,
+  "bundled_raw_files": 390,
+  "reference_script_default_parity": "exact arrays for all six groups",
+  "interactive_parameter_effect_checks": 96,
+  "tests": 27,
+  "notebook_viewport": {
+    "width": 1920,
+    "height": 1080,
+    "renderer": "JupyterLab notebook (no Voila)",
+    "file_browser": "open"
+  },
+  "screen_checks": "Both pages, common controls, full plots, axes and color bars visible; console bottom 952 px, MRI bottom 947.1 px",
+  "isolation": "No PYNQ import or shared acquisition-state mutation during MRI reconstruction",
+  "bitstream": "Original active mod3 bitstream and HWH unchanged",
+  "hardware_acquisition_tested": false,
+  "relocated_archive_verification": {
+    "status": "passed",
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 103.559,
+    "description": "Entire suite run from an independently extracted copy with only its own bundled Data and reference scripts"
+  }
+}

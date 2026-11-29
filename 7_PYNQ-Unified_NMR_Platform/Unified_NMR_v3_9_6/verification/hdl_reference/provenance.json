@@ -1,0 +1,62 @@
+{
+  "project": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3",
+  "bitstreams_match_project": {
+    "Unified_NMR_v1.6_rev2_mod3.bit": "fd24da20a15d5f09cbdccdebe6f997b52dd8d42535cb8e71516cb3af1055fe38",
+    "Unified_NMR_v1.6_rev2_mod3.hwh": "46e3201743686e0baebda799297fdbe894f917eb04e9236deec2e521db640844"
+  },
+  "source_files": {
+    "47e9/hdl/fpga_pulse_generator_v1_0.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\hdl\\fpga_pulse_generator_v1_0.vhd",
+      "sha256": "78d62cf59cded07d6c052246c99b83e40b0328ce8db68084f78565d0b3de8cd1"
+    },
+    "47e9/hdl/fpga_pulse_generator_v1_0_S00_AXI.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\hdl\\fpga_pulse_generator_v1_0_S00_AXI.vhd",
+      "sha256": "07b6f1db82404473ed001b6dd5459208368623b730187e1fc5b07f0ef7ba3d70"
+    },
+    "47e9/src/fpga_pulse_counter.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_counter.vhd",
+      "sha256": "8c055c9105b0f7120400436ebf0e4bd5b589c554a0767da56530e00f8089ff9e"
+    },
+    "47e9/src/fpga_pulse_gen.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_gen.vhd",
+      "sha256": "df294ff958e00937c72864d07a53eb2dccf8ae7fd620b2406be049acaef15d05"
+    },
+    "47e9/src/fpga_pulse_gen_cu.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_gen_cu.vhd",
+      "sha256": "97ec7ceb16e2c92f5a99d3e350aa0e413507047aeefd065bcd72ccc441f6f3ee"
+    },
+    "47e9/src/fpga_pulse_gen_pkg.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_gen_pkg.vhd",
+      "sha256": "8bf4fb214f0821cb3250527df76991745ea9d92bcea866a4dd73f6123e7fa890"
+    },
+    "47e9/src/fpga_pulse_gen_top.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_gen_top.vhd",
+      "sha256": "e8d0d1469402788d9a859375fa4beed05fa9b2522e3620199e35690303ffe8a8"
+    },
+    "47e9/src/fpga_pulse_mem.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_mem.vhd",
+      "sha256": "a76e2d4eb3a799218ce8edb2f332fdbf0a5d12e60fd3d26a4060315deb7dbd16"
+    },
+    "47e9/src/fpga_pulse_timer.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\47e9\\src\\fpga_pulse_timer.vhd",
+      "sha256": "4497e9d7340915a67f67dfd99e2c8172886729d206194365c281c00ff4cf7abe"
+    },
+    "fa91/hdl/fpga_gradient_driver_v1_0_S00_AXI.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\fa91\\hdl\\fpga_gradient_driver_v1_0_S00_AXI.vhd",
+      "sha256": "382c6dfc2a7fff866f76bee6767c266e4eaab6fed35a91be438c100cfc121f3b"
+    },
+    "fa91/hdl/fpga_gradient_pmod_da4.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\fa91\\hdl\\fpga_gradient_pmod_da4.vhd",
+      "sha256": "d162ce2eb917b92e6fd51c15320b00b7225aae9f9515acce41e7dbb5caac486a"
+    },
+    "fa91/hdl/fpga_mri_gradient_control_v1_0.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\fa91\\hdl\\fpga_mri_gradient_control_v1_0.vhd",
+      "sha256": "b66362424987749c64d44c1cb1000172c7267ee63f5fbde48a46b7715afbd973"
+    },
+    "fa91/hdl/fpga_pmod_da4.vhd": {
+      "source": "C:\\Users\\ac148126\\Documents\\ChatGPT\\RFSoC_Design\\VivadoProj\\Unified_NMR_v1.6_rev2_mod3\\Unified_NMR_v1.6_rev2_mod3.gen\\sources_1\\bd\\Unified_NMR_v1_0\\ipshared\\fa91\\hdl\\fpga_pmod_da4.vhd",
+      "sha256": "69f5d42c5f3ab5ad57ee778363848a812d039f5107f2f3a3cb9a91acd421ec73"
+    }
+  },
+  "scope": "Related pulse-generator and gradient IP source snapshot, not a standalone Vivado build. Bit/hwh match project exports; no fresh synthesis or hardware validation."
+}

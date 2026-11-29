@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-17",
+  "reviewer": "independent gradient/physics agent",
+  "fpga_used": false,
+  "assumptions": {
+    "larmor_mhz": 40,
+    "tube_diameter_mm": 5,
+    "xy_max_ut_per_mm": 10,
+    "full_scale_delta_dac": 2047,
+    "z_used": false,
+    "mixed_field_rms_ppm": 40
+  },
+  "independent_calculations": {
+    "field_rms_hz": 1600,
+    "gradient_max_hz_per_mm": 425.77478461,
+    "calibration_hz_per_mm_dac": 0.20799940625793845,
+    "readout_dac_delta": 1878,
+    "readout_gradient_hz_per_mm": 390.6228849524084,
+    "readout_gradient_ut_per_mm": 9.174401563263313,
+    "actual_fov_x_mm": 8.000043316409212,
+    "readout_duration_ms": 5.12,
+    "adc_nyquist_hz": 1562.4999999999998,
+    "tube_edge_encoding_hz": 976.557212381021,
+    "offres_headroom_at_edge_hz": 585.9427876189787,
+    "field_rms_readout_displacement_mm": 4.096022178001517,
+    "delta_te_us": 50,
+    "phase_difference_unaliased_halfwidth_hz": 10000,
+    "one_degree_inter_scan_phase_bias_hz": 55.55555555555555,
+    "minimum_te1_ms": 7.685,
+    "minimum_programmed_te_wait_us": 320
+  },
+  "paired_sequence_verification": {
+    "scans": 32,
+    "rx_windows_per_scan": 1,
+    "te_and_final_moments_checked_independently": true,
+    "first_scan": {
+      "scan": 0,
+      "te_ms": 8.0,
+      "final_x_dac_us": 0.0,
+      "final_y_dac_us": 0.0
+    },
+    "second_scan": {
+      "scan": 1,
+      "te_ms": 8.05,
+      "final_x_dac_us": 0.0,
+      "final_y_dac_us": 0.0
+    },
+    "maximum_final_dac_us": 0.0
+  },
+  "linear_voxel_convergence": {
+    "scope": "Analytical uniform voxel in a pure linear field; not a convergence measurement of the nonlinear mixed-field simulator.",
+    "uniform_disk_x_rms_mm": 1.25,
+    "linear_slope_hz_per_mm": 1280.0,
+    "voxel_width_mm": 0.5000027072755757,
+    "formula": "sinc(slope_hz_per_mm * voxel_width_mm * time_s), with numpy sinc normalized by pi",
+    "samples": [
+      {
+        "time_s": 0.008,
+        "analytic_uniform_voxel_response": -0.02289117678745704,
+        "quadrature": [
+          {
+            "subvoxel_factor": 4,
+            "midpoint_signed_real": 0.11946546653880907,
+            "absolute_error": 0.1423566433262661
+          },
+          {
+            "subvoxel_factor": 8,
+            "midpoint_signed_real": -0.05086709849988891,
+            "absolute_error": 0.027975921712431868
+          },
+          {
+            "subvoxel_factor": 16,
+            "midpoint_signed_real": -0.027255720577016057,
+            "absolute_error": 0.004364543789559017
+          },
+          {
+            "subvoxel_factor": 32,
+            "midpoint_signed_real": -0.023884334274212687,
+            "absolute_error": 0.0009931574867556477
+          },
+          {
+            "subvoxel_factor": 64,
+            "midpoint_signed_real": -0.023133955909729855,
+            "absolute_error": 0.0002427791222728154
+          }
+        ]
+      },
+      {
+        "time_s": 0.01056,
+        "analytic_uniform_voxel_response": 0.03240914517035461,
+        "quadrature": [
+          {
+            "subvoxel_factor": 4,
+            "midpoint_signed_real": -0.2078231627929753,
+            "absolute_error": 0.24023230796332992
+          },
+          {
+            "subvoxel_factor": 8,
+            "midpoint_signed_real": 0.18360722939164908,
+            "absolute_error": 0.15119808422129447
+          },
+          {
+            "subvoxel_factor": 16,
+            "midpoint_signed_real": 0.0443178222404077,
+            "absolute_error": 0.011908677070053088
+          },
+          {
+            "subvoxel_factor": 32,
+            "midpoint_signed_real": 0.034915201735558565,
+            "absolute_error": 0.0025060565652039526
+          },
+          {
+            "subvoxel_factor": 64,
+            "midpoint_signed_real": 0.03301136389132431,
+            "absolute_error": 0.0006022187209696953
+          }
+        ]
+      }
+    ],
+    "interpretation": "4-point quadrature can reverse signal phase. 16 points meet the phase spatial Nyquist example but do not establish convergence; compare 32/64 or use analytic integration."
+  },
+  "current_demo_metrics": {
+    "valid_pixels": 7,
+    "mean_hz": 74.29304220081953,
+    "std_hz": 2345.8043904767096,
+    "peak_to_peak_hz": 5395.897969193332,
+    "plane_offset_hz": -694.6794896583921,
+    "slope_x_hz_per_mm": 375.5215177070482,
+    "slope_y_hz_per_mm": -647.9745815315335,
+    "residual_std_hz": 317.65077474304184,
+    "encoding_condition": 1.004499669536024,
+    "near_wrap_fraction": 0.0,
+    "noise_sigma_echo1": 0.002415088071841024,
+    "noise_sigma_echo2": 0.0023056835467554757,
+    "valid_map": false,
+    "quality_status": "geometry_limited",
+    "demo_truth_rms_hz": 1600.0,
+    "demo_truth_rms_ppm": 40.0,
+    "demo_fold_fraction": 0.7984587933950065,
+    "demo_max_abs_slope_over_read_gradient": 5.163676066301018,
+    "demo_max_isochromat_phase_step_rad": 1.0346779968995428,
+    "demo_subvoxel_factor": 64,
+    "demo_rms_displacement_mm": 4.096022178001517,
+    "demo_signal_mask_tube_fraction": 0.02247191011235955,
+    "demo_aliased_truth_fraction": 0.0,
+    "demo_receiver_frequency_alias_fraction": 0.2458034914950761,
+    "demo_rmse_hz": 610.3331528548508
+  },
+  "risks": [
+    "A +/-10 kHz phase-difference range does not prevent readout ADC aliasing or geometric folding.",
+    "With the simulator phase convention, apparent x=x-df/G. Local derivative 1-(df/dx)/G approaching zero collapses coordinates; a mixed field can become non-injective.",
+    "1600 Hz spatial RMS must not also be converted into a local T2-star envelope; macro dephasing is integrated explicitly.",
+    "Paired acquisitions require calibrated RF/receiver phase coherence and temporal field stability.",
+    "The current map is diagnostic under these conditions, not a validated quantitative shim correction target."
+  ],
+  "code_review": {
+    "single_echo_paired_trajectory_supported": true,
+    "scan_schedule_interleaves_te_pair_per_pe": true,
+    "programmed_and_actual_adc_timing_distinguished": true,
+    "local_decay_separate_from_spatial_rms": true
+  }
+}

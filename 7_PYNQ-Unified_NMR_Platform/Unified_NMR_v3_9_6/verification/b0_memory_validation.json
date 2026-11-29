@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-17",
+  "environment": "Windows host, independent Python subprocess per integration factor; NOT measured on ZCU104",
+  "method": "Import NumPy, Matplotlib and B0 engine before baseline RSS. Sample process RSS with psutil every 2 ms while tracemalloc records the simulation. Shared runtime memory guard enabled. Float64/complex128 precision and all isochromats retained; bounded row-block integration.",
+  "configuration": "verification/b0_10mhz_10ppm_50utmm_params.txt",
+  "limits": {
+    "task_incremental_limit_bytes": 268435456,
+    "system_available_reserve_bytes": 402653184,
+    "max_block_cells": 32768,
+    "normal_max_isochromats": 1048576,
+    "explicit_convergence_max_isochromats": 4194304
+  },
+  "runs": [
+    {
+      "factor": 64,
+      "elapsed_s": 2.5753433000063524,
+      "baseline_rss_bytes": 66740224,
+      "peak_rss_bytes": 75931648,
+      "incremental_rss_bytes": 9191424,
+      "tracemalloc_peak_bytes": 3299098,
+      "estimated_peak_bytes": 41959424,
+      "isochromats": 1048576,
+      "field_rmse_hz": 7.768456776956437
+    },
+    {
+      "factor": 128,
+      "elapsed_s": 7.948383100039791,
+      "baseline_rss_bytes": 66715648,
+      "peak_rss_bytes": 76349440,
+      "incremental_rss_bytes": 9633792,
+      "tracemalloc_peak_bytes": 3752331,
+      "estimated_peak_bytes": 42500096,
+      "isochromats": 4194304,
+      "field_rmse_hz": 7.767706562061299
+    }
+  ],
+  "full_array_reference_regression": {
+    "reference": "verification/b0_10mhz_10ppm_50utmm_demo/mapping_data.npz",
+    "default_factor": 64,
+    "maximum_absolute_kspace_difference": 6.206335383118183e-17,
+    "relative_kspace_norm_difference": 2.2744696335546456e-16
+  },
+  "noiseless_convergence": [
+    {"factor": 32, "kspace_norm": 0.7340368970617388, "max_neighbor_phase_bound_rad": 0.12148962600640947},
+    {"factor": 64, "kspace_norm": 0.7339092578532417, "relative_change_from_previous": 0.0007724086092723768, "max_neighbor_phase_bound_rad": 0.060747495602005326},
+    {"factor": 128, "kspace_norm": 0.7339145575856083, "relative_change_from_previous": 0.00022221282277299641, "max_neighbor_phase_bound_rad": 0.030373962726973805}
+  ],
+  "limitations": [
+    "Incremental working memory estimate is not total notebook/kernel RSS.",
+    "Sampled RSS can miss very brief allocator peaks; tracemalloc does not account for all native-library allocations.",
+    "Windows timing and memory measurements do not certify board-side latency or prevent all operating-system OOM conditions.",
+    "No FPGA acquisition or ZCU104 execution was performed.",
+    "Integration convergence is quantified but not automatically certified; signal convergence is not a quantitative B0 accuracy guarantee."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": "3.9.1",
+  "date": "2026-11-17",
+  "board_tested": false,
+  "test_reports": [
+    {
+      "file": "v3_9_1_tests.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "295",
+      "time": "272.353",
+      "timestamp": "2026-11-17T03:27:59.361890+01:00",
+      "hostname": "iis-pc219"
+    },
+    {
+      "file": "v3_9_1_final_integration_tests.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "42",
+      "time": "8.460",
+      "timestamp": "2026-11-17T03:30:17.897168+01:00",
+      "hostname": "iis-pc219"
+    },
+    {
+      "file": "v3_9_1_frequency_tests.xml",
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "156",
+      "time": "12.320",
+      "timestamp": "2026-11-17T03:50:45.987696+01:00",
+      "hostname": "iis-pc219"
+    }
+  ],
+  "distinct_tests_passed": 346,
+  "folder_physics_validation": "verification/v3_9_1_folder_validation.json",
+  "frequency_physics_validation": "verification/v3_9_1_frequency_validation.json",
+  "frequency_prior_audit": "verification/autoshim_frequency_audit_100khz.json",
+  "frequency_definition": "actual TX/RX Hz = sequence MHz * pll_multi * 1e6; TX > RX; measured IF target 100000 Hz",
+  "preserved_archives": {
+    "Unified_NMR_v3_9_3.9.0_2026-11-17.zip": "aa110c3ede57ddcb1a1948acfee8106f82c8682306a79dcddfefa7b58e3dc9fa",
+    "Unified_NMR_v3_8_frozen_2026-11-17.zip": "48cd2ed94af7ecc59881ef65ea9fdbca1f0644b697082eea1f4c147b3600c75e"
+  },
+  "review_cycles": [
+    "Folder/actual-trajectory/checkpoint engine tests; Auto-Shim top-level integration",
+    "Review gate, late Stop reset, actual-file export, changed shim-state rejection and widget cleanup",
+    "Default physical model stop/resume/edit/export; bounded user-multiplier TX/RX frequency calibration and integration tests"
+  ],
+  "hardware_limits": [
+    "No FPGA download or physical zero-command/IF verification performed",
+    "No live calibrated B0 complex receiver callback installed",
+    "Real-input alias/sideband assumptions and user-supplied frequency multiplier require correct hardware setup",
+    "Single hung AXI transaction cannot be preempted by Python"
+  ]
+}
