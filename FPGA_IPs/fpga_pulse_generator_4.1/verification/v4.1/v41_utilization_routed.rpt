@@ -1,0 +1,40 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
+| Date         : Tue Aug  4 12:12:36 2026
+| Host         : iis-pc219 running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file C:/Users/ac148126/Documents/FPGA_WS/IP_dev/fpga_pulse_generator_2.2/codex_v41_patch/v41_utilization_routed.rpt
+| Design       : fpga_pulse_generator_v1_0
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                        Instance                       |               Module               | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| fpga_pulse_generator_v1_0                             |                              (top) |      38900 |       8180 |   30720 |    0 | 3218 |      0 |      0 |    0 |          0 |
+|   (fpga_pulse_generator_v1_0)                         |                              (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|   fpga_pulse_generator_v1_0_S00_AXI_inst              |  fpga_pulse_generator_v1_0_S00_AXI |      38900 |       8180 |   30720 |    0 | 3218 |      0 |      0 |    0 |          0 |
+|     (fpga_pulse_generator_v1_0_S00_AXI_inst)          |  fpga_pulse_generator_v1_0_S00_AXI |        374 |        374 |       0 |    0 | 1568 |      0 |      0 |    0 |          0 |
+|     fpga_pulse_gen_top_inst                           |                 fpga_pulse_gen_top |      38526 |       7806 |   30720 |    0 | 1650 |      0 |      0 |    0 |          0 |
+|       (fpga_pulse_gen_top_inst)                       |                 fpga_pulse_gen_top |          2 |          2 |       0 |    0 |    0 |      0 |      0 |    0 |          0 |
+|       fpga_pulse_gen_inst                             |                     fpga_pulse_gen |      38524 |       7804 |   30720 |    0 | 1650 |      0 |      0 |    0 |          0 |
+|         inst_control_unit_inst                        |                  fpga_pulse_gen_cu |        310 |        310 |       0 |    0 |  530 |      0 |      0 |    0 |          0 |
+|         inst_fpga_pulse_cycle_repetition_counter      |                 fpga_pulse_counter |         57 |         57 |       0 |    0 |   32 |      0 |      0 |    0 |          0 |
+|         inst_fpga_pulse_experiment_repetition_counter | fpga_pulse_counter__parameterized0 |         48 |         48 |       0 |    0 |   32 |      0 |      0 |    0 |          0 |
+|         inst_fpga_pulse_gen_mem                       |                     fpga_pulse_mem |      38118 |       7398 |   30720 |    0 |  991 |      0 |      0 |    0 |          0 |
+|         inst_fpga_pulse_timer                         |                   fpga_pulse_timer |         53 |         53 |       0 |    0 |   65 |      0 |      0 |    0 |          0 |
++-------------------------------------------------------+------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

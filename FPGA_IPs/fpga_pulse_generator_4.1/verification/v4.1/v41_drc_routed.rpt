@@ -1,0 +1,55 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
+| Date         : Tue Aug  4 12:12:44 2026
+| Host         : iis-pc219 running 64-bit major release  (build 9200)
+| Command      : report_drc -file C:/Users/ac148126/Documents/FPGA_WS/IP_dev/fpga_pulse_generator_2.2/codex_v41_patch/v41_drc_routed.rpt
+| Design       : fpga_pulse_generator_v1_0
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report DRC
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: fpga_pulse_generator_v1_0
+          Floorplan: design_1
+      Design limits: <entire design considered>
+           Ruledeck: default
+             Max violations: <unlimited>
+             Violations found: 2
++--------+------------------+----------------------------+------------+
+| Rule   | Severity         | Description                | Violations |
++--------+------------------+----------------------------+------------+
+| NSTD-1 | Critical Warning | Unspecified I/O Standard   | 1          |
+| UCIO-1 | Critical Warning | Unconstrained Logical Port | 1          |
++--------+------------------+----------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+NSTD-1#1 Critical Warning
+Unspecified I/O Standard  
+304 out of 304 logical ports use I/O standard (IOSTANDARD) value 'DEFAULT', instead of a user assigned specific value. This may cause I/O contention or incompatibility with the board power or connectivity affecting performance, signal integrity or in extreme cases cause damage to the device or the components to which it is connected. To correct this violation, specify all I/O standards. This design will fail to generate a bitstream unless all logical ports have a user specified I/O standard value defined. To allow bitstream creation with unspecified I/O standard values (not recommended), use this command: set_property SEVERITY {Warning} [get_drc_checks NSTD-1].  NOTE: When using the Vivado Runs infrastructure (e.g. launch_runs Tcl command), add this command to a .tcl file and add that file as a pre-hook for write_bitstream step for the implementation run. Problem ports: ov_config_dds_data_ch0[63:0], ov_config_dds_data_ch1[63:0],
+ov_gradient_tdata[71:0], s00_axi_araddr[2], s00_axi_araddr[3],
+s00_axi_araddr[4], s00_axi_araddr[5], s00_axi_araddr[6], s00_axi_awaddr[2],
+s00_axi_awaddr[3], s00_axi_awaddr[4], s00_axi_awaddr[5], s00_axi_awaddr[6],
+s00_axi_bresp[1:0], s00_axi_rdata[31:0] (the first 15 of 40 listed).
+Related violations: <none>
+
+UCIO-1#1 Critical Warning
+Unconstrained Logical Port  
+304 out of 304 logical ports have no user assigned specific location constraint (LOC). This may cause I/O contention or incompatibility with the board power or connectivity affecting performance, signal integrity or in extreme cases cause damage to the device or the components to which it is connected. To correct this violation, specify all pin locations. This design will fail to generate a bitstream unless all logical ports have a user specified site LOC constraint defined.  To allow bitstream creation with unspecified pin locations (not recommended), use this command: set_property SEVERITY {Warning} [get_drc_checks UCIO-1].  NOTE: When using the Vivado Runs infrastructure (e.g. launch_runs Tcl command), add this command to a .tcl file and add that file as a pre-hook for write_bitstream step for the implementation run.  Problem ports: ov_config_dds_data_ch0[63:0], ov_config_dds_data_ch1[63:0],
+ov_gradient_tdata[71:0], s00_axi_araddr[2], s00_axi_araddr[3],
+s00_axi_araddr[4], s00_axi_araddr[5], s00_axi_araddr[6], s00_axi_awaddr[2],
+s00_axi_awaddr[3], s00_axi_awaddr[4], s00_axi_awaddr[5], s00_axi_awaddr[6],
+s00_axi_bresp[1:0], s00_axi_rdata[31:0] (the first 15 of 40 listed).
+Related violations: <none>
+
+

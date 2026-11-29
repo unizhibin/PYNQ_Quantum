@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="fpga_pulse_gen_if_top_tb_w5_watergate_config_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="fpga_pulse_gen_if_top_tb_w5_watergate_config" />
+            <top_module name="fpga_pulse_gen_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="19.914345001 ms"></ZoomEndTime>
+      <Cursor1Time time="0.436649695 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="291"></NameColumnWidth>
+      <ValueColumnWidth column_width="89"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="67" />
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/i_en" type="logic">
+      <obj_property name="ElementShortName">i_en</obj_property>
+      <obj_property name="ObjectShortName">i_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/tx_pulse" type="logic">
+      <obj_property name="ElementShortName">tx_pulse</obj_property>
+      <obj_property name="ObjectShortName">tx_pulse</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/rx_pulse" type="logic">
+      <obj_property name="ElementShortName">rx_pulse</obj_property>
+      <obj_property name="ObjectShortName">rx_pulse</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/ext_trigger" type="logic">
+      <obj_property name="ElementShortName">ext_trigger</obj_property>
+      <obj_property name="ObjectShortName">ext_trigger</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/modulation_trigger" type="logic">
+      <obj_property name="ElementShortName">modulation_trigger</obj_property>
+      <obj_property name="ObjectShortName">modulation_trigger</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/config_tvalid_ch0" type="logic">
+      <obj_property name="ElementShortName">config_tvalid_ch0</obj_property>
+      <obj_property name="ObjectShortName">config_tvalid_ch0</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/config_tvalid_ch1" type="logic">
+      <obj_property name="ElementShortName">config_tvalid_ch1</obj_property>
+      <obj_property name="ObjectShortName">config_tvalid_ch1</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/mux_ch" type="logic">
+      <obj_property name="ElementShortName">mux_ch</obj_property>
+      <obj_property name="ObjectShortName">mux_ch</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/dds_rstn" type="logic">
+      <obj_property name="ElementShortName">dds_rstn</obj_property>
+      <obj_property name="ObjectShortName">dds_rstn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/busy" type="logic">
+      <obj_property name="ElementShortName">busy</obj_property>
+      <obj_property name="ObjectShortName">busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/data_ready" type="logic">
+      <obj_property name="ElementShortName">data_ready</obj_property>
+      <obj_property name="ObjectShortName">data_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_tvalid" type="logic">
+      <obj_property name="ElementShortName">gradient_tvalid</obj_property>
+      <obj_property name="ObjectShortName">gradient_tvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_z" type="array">
+      <obj_property name="ElementShortName">gradient_z[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_z[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_z_ref" type="array">
+      <obj_property name="ElementShortName">gradient_z_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_z_ref[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/config_dds_data_ch0" type="array">
+      <obj_property name="ElementShortName">config_dds_data_ch0[63:0]</obj_property>
+      <obj_property name="ObjectShortName">config_dds_data_ch0[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/config_dds_data_ch1" type="array">
+      <obj_property name="ElementShortName">config_dds_data_ch1[63:0]</obj_property>
+      <obj_property name="ObjectShortName">config_dds_data_ch1[63:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_nr_sections" type="array">
+      <obj_property name="ElementShortName">iv_set_nr_sections[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_nr_sections[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_write_sel_section" type="array">
+      <obj_property name="ElementShortName">iv_write_sel_section[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_write_sel_section[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/i_section_commit" type="logic">
+      <obj_property name="ElementShortName">i_section_commit</obj_property>
+      <obj_property name="ObjectShortName">i_section_commit</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_section_type" type="array">
+      <obj_property name="ElementShortName">iv_set_section_type[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_section_type[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_delay" type="array">
+      <obj_property name="ElementShortName">iv_set_delay[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_delay[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_mux" type="array">
+      <obj_property name="ElementShortName">iv_set_mux[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_mux[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_trigger_mode" type="array">
+      <obj_property name="ElementShortName">iv_set_trigger_mode[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_trigger_mode[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_start_repeat_pointer" type="array">
+      <obj_property name="ElementShortName">iv_set_start_repeat_pointer[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_start_repeat_pointer[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_end_repeat_pointer" type="array">
+      <obj_property name="ElementShortName">iv_set_end_repeat_pointer[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_end_repeat_pointer[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_cycle_repetition_number" type="array">
+      <obj_property name="ElementShortName">iv_set_cycle_repetition_number[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_cycle_repetition_number[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_experiment_repetition_number" type="array">
+      <obj_property name="ElementShortName">iv_set_experiment_repetition_number[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_experiment_repetition_number[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_phase_ch0" type="array">
+      <obj_property name="ElementShortName">iv_set_phase_ch0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_phase_ch0[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_frequency_ch0" type="array">
+      <obj_property name="ElementShortName">iv_set_frequency_ch0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_frequency_ch0[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_phase_ch1" type="array">
+      <obj_property name="ElementShortName">iv_set_phase_ch1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_phase_ch1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_frequency_ch1" type="array">
+      <obj_property name="ElementShortName">iv_set_frequency_ch1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_frequency_ch1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_resetn_dds" type="array">
+      <obj_property name="ElementShortName">iv_set_resetn_dds[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_resetn_dds[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/nr_dds_ch" type="array">
+      <obj_property name="ElementShortName">nr_dds_ch[31:0]</obj_property>
+      <obj_property name="ObjectShortName">nr_dds_ch[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/mem_depth" type="array">
+      <obj_property name="ElementShortName">mem_depth[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_depth[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/nr_activity" type="array">
+      <obj_property name="ElementShortName">nr_activity[31:0]</obj_property>
+      <obj_property name="ObjectShortName">nr_activity[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_x" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_x[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_x[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_y" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_y[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_y[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_z" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_z[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_z[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_x_ref" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_x_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_x_ref[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_y_ref" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_y_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_y_ref[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_set_gradient_z_ref" type="array">
+      <obj_property name="ElementShortName">iv_set_gradient_z_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_set_gradient_z_ref[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_readback_sel_section" type="array">
+      <obj_property name="ElementShortName">iv_readback_sel_section[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_readback_sel_section[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/iv_readback_word_index" type="array">
+      <obj_property name="ElementShortName">iv_readback_word_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">iv_readback_word_index[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/readback_word_data" type="array">
+      <obj_property name="ElementShortName">readback_word_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">readback_word_data[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_x" type="array">
+      <obj_property name="ElementShortName">gradient_x[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_x[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_y" type="array">
+      <obj_property name="ElementShortName">gradient_y[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_y[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_x_ref" type="array">
+      <obj_property name="ElementShortName">gradient_x_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_x_ref[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/gradient_y_ref" type="array">
+      <obj_property name="ElementShortName">gradient_y_ref[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gradient_y_ref[31:0]</obj_property>
+      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
+      <obj_property name="CellHeight">100</obj_property>
+      <obj_property name="AnalogYRangeType">ANALOG_YRANGETYPE_AUTO</obj_property>
+      <obj_property name="AnalogYRangeMin">0.000000</obj_property>
+      <obj_property name="AnalogYRRangeMax">0.000000</obj_property>
+      <obj_property name="AnalogInterpolation">ANALOG_INTERPOLATION_HOLD</obj_property>
+      <obj_property name="AnalogOffscale">ANALOG_OFFSCALE_CLIP</obj_property>
+      <obj_property name="AnalogHorizLine">0.000000</obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TB_NR_SECTIONS" type="other">
+      <obj_property name="ElementShortName">C_TB_NR_SECTIONS</obj_property>
+      <obj_property name="ObjectShortName">C_TB_NR_SECTIONS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TB_REPEAT_START" type="other">
+      <obj_property name="ElementShortName">C_TB_REPEAT_START</obj_property>
+      <obj_property name="ObjectShortName">C_TB_REPEAT_START</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TB_REPEAT_END" type="other">
+      <obj_property name="ElementShortName">C_TB_REPEAT_END</obj_property>
+      <obj_property name="ObjectShortName">C_TB_REPEAT_END</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TB_CYCLE_REPETITIONS" type="other">
+      <obj_property name="ElementShortName">C_TB_CYCLE_REPETITIONS</obj_property>
+      <obj_property name="ObjectShortName">C_TB_CYCLE_REPETITIONS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TB_EXPERIMENT_REPETITIONS" type="other">
+      <obj_property name="ElementShortName">C_TB_EXPERIMENT_REPETITIONS</obj_property>
+      <obj_property name="ObjectShortName">C_TB_EXPERIMENT_REPETITIONS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/clk_period" type="other">
+      <obj_property name="ElementShortName">clk_period</obj_property>
+      <obj_property name="ObjectShortName">clk_period</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_STARTUP_GUARD_CLOCKS" type="other">
+      <obj_property name="ElementShortName">C_STARTUP_GUARD_CLOCKS</obj_property>
+      <obj_property name="ObjectShortName">C_STARTUP_GUARD_CLOCKS</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_TX_FREQ_WORD" type="other">
+      <obj_property name="ElementShortName">C_TX_FREQ_WORD</obj_property>
+      <obj_property name="ObjectShortName">C_TX_FREQ_WORD</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_RX_FREQ_WORD" type="other">
+      <obj_property name="ElementShortName">C_RX_FREQ_WORD</obj_property>
+      <obj_property name="ObjectShortName">C_RX_FREQ_WORD</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_PHASE_180_WORD" type="other">
+      <obj_property name="ElementShortName">C_PHASE_180_WORD</obj_property>
+      <obj_property name="ObjectShortName">C_PHASE_180_WORD</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_GRAD_CENTER" type="other">
+      <obj_property name="ElementShortName">C_GRAD_CENTER</obj_property>
+      <obj_property name="ObjectShortName">C_GRAD_CENTER</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_SECTION_TYPE_VALUES" type="array">
+      <obj_property name="ElementShortName">C_SECTION_TYPE_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_SECTION_TYPE_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_DELAY_VALUES" type="array">
+      <obj_property name="ElementShortName">C_DELAY_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_DELAY_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_MUX_VALUES" type="array">
+      <obj_property name="ElementShortName">C_MUX_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_MUX_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_PHASE_VALUES" type="array">
+      <obj_property name="ElementShortName">C_PHASE_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_PHASE_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_RSTN_VALUES" type="array">
+      <obj_property name="ElementShortName">C_RSTN_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_RSTN_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_Z_GRADIENT_VALUES" type="array">
+      <obj_property name="ElementShortName">C_Z_GRADIENT_VALUES[0:48]</obj_property>
+      <obj_property name="ObjectShortName">C_Z_GRADIENT_VALUES[0:48]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/fpga_pulse_gen_if_top_tb_w5_watergate_config/C_EXPECTED_ORDER" type="array">
+      <obj_property name="ElementShortName">C_EXPECTED_ORDER[0:89]</obj_property>
+      <obj_property name="ObjectShortName">C_EXPECTED_ORDER[0:89]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,1527 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
+| Date              : Tue Aug  4 12:12:36 2026
+| Host              : iis-pc219 running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -max_paths 20 -sort_by group -file C:/Users/ac148126/Documents/FPGA_WS/IP_dev/fpga_pulse_generator_2.2/codex_v41_patch/v41_setup_paths_routed_300mhz.rpt
+| Design            : fpga_pulse_generator_v1_0
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : E
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.000ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[8]_rep__6/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.265ns  (logic 0.410ns (12.556%)  route 2.855ns (87.444%))
+  Logic Levels:           5  (LUT6=2 MUXF7=2 MUXF8=1)
+  Clock Path Skew:        -0.058ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.732ns = ( 6.065 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.495ns
+    Clock Pessimism Removal (CPR):    0.706ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.223ns (routing 1.134ns, distribution 1.089ns)
+  Clock Net Delay (Destination): 2.006ns (routing 1.032ns, distribution 0.974ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.223     3.495    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X68Y270        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[8]_rep__6/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X68Y270        FDRE (Prop_EFF_SLICEL_C_Q)
+                                                      0.079     3.574 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[8]_rep__6/Q
+                         net (fo=180, routed)         1.238     4.813    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[5]_i_33_0
+    SLICE_X34Y256        MUXF7 (Prop_F7MUX_AB_SLICEL_S_O)
+                                                      0.065     4.878 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_86/O
+                         net (fo=1, routed)           0.000     4.878    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_86_n_0
+    SLICE_X34Y256        MUXF8 (Prop_F8MUX_BOT_SLICEL_I1_O)
+                                                      0.026     4.904 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_34/O
+                         net (fo=1, routed)           0.443     5.347    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_34_n_0
+    SLICE_X46Y258        LUT6 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.125     5.472 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[6]_i_11/O
+                         net (fo=1, routed)           0.011     5.483    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[6]_i_11_n_0
+    SLICE_X46Y258        MUXF7 (Prop_F7MUX_AB_SLICEM_I1_O)
+                                                      0.065     5.548 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_4/O
+                         net (fo=1, routed)           1.115     6.663    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]_i_4_n_0
+    SLICE_X77Y272        LUT6 (Prop_A6LUT_SLICEL_I3_O)
+                                                      0.050     6.713 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[6]_i_1/O
+                         net (fo=1, routed)           0.048     6.761    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/f_get_word[6]
+    SLICE_X77Y272        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.006     6.065    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/s00_axi_aclk_IBUF_BUFG
+    SLICE_X77Y272        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]/C
+                         clock pessimism              0.706     6.771    
+                         clock uncertainty           -0.035     6.735    
+    SLICE_X77Y272        FDRE (Setup_AFF_SLICEL_C_D)
+                                                      0.025     6.760    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[6]
+  -------------------------------------------------------------------
+                         required time                          6.760    
+                         arrival time                          -6.761    
+  -------------------------------------------------------------------
+                         slack                                  0.000    
+
+Slack (MET) :             0.006ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[1]_replica_47/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.149ns  (logic 0.691ns (21.941%)  route 2.458ns (78.059%))
+  Logic Levels:           7  (LUT5=1 LUT6=3 MUXF7=2 RAMD64E=1)
+  Clock Path Skew:        -0.167ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.648ns = ( 5.981 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.516ns
+    Clock Pessimism Removal (CPR):    0.701ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.244ns (routing 1.134ns, distribution 1.110ns)
+  Clock Net Delay (Destination): 1.922ns (routing 1.032ns, distribution 0.890ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.244     3.516    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X74Y270        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[1]_replica_47/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X74Y270        FDRE (Prop_AFF_SLICEM_C_Q)
+                                                      0.077     3.593 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg28_readback_section_reg[1]_replica_47/Q
+                         net (fo=301, routed)         0.439     4.032    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_576_639_0_6/ADDRD1
+    SLICE_X73Y269        RAMD64E (Prop_D6LUT_SLICEM_RADR1_O)
+                                                      0.122     4.154 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_576_639_0_6/RAMD/O
+                         net (fo=1, routed)           0.288     4.442    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_576_639_0_6_n_3
+    SLICE_X72Y271        LUT6 (Prop_D6LUT_SLICEL_I3_O)
+                                                      0.146     4.588 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_123/O
+                         net (fo=1, routed)           0.009     4.597    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_123_n_0
+    SLICE_X72Y271        MUXF7 (Prop_F7MUX_CD_SLICEL_I0_O)
+                                                      0.063     4.660 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]_i_53/O
+                         net (fo=1, routed)           0.257     4.917    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]_i_53_n_0
+    SLICE_X72Y278        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.147     5.064 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_18/O
+                         net (fo=2, routed)           0.998     6.062    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/p_0_in[259]
+    SLICE_X62Y252        LUT5 (Prop_C6LUT_SLICEL_I0_O)
+                                                      0.035     6.097 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_7/O
+                         net (fo=1, routed)           0.010     6.107    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_7_n_0
+    SLICE_X62Y252        MUXF7 (Prop_F7MUX_CD_SLICEL_I1_O)
+                                                      0.064     6.171 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]_i_2/O
+                         net (fo=1, routed)           0.386     6.557    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]_i_2_n_0
+    SLICE_X61Y258        LUT6 (Prop_D6LUT_SLICEM_I0_O)
+                                                      0.037     6.594 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data[3]_i_1/O
+                         net (fo=1, routed)           0.072     6.666    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/f_get_word[3]
+    SLICE_X61Y258        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.922     5.981    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/s00_axi_aclk_IBUF_BUFG
+    SLICE_X61Y258        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]/C
+                         clock pessimism              0.701     6.682    
+                         clock uncertainty           -0.035     6.647    
+    SLICE_X61Y258        FDRE (Setup_DFF_SLICEM_C_D)
+                                                      0.025     6.672    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/readback_word_data_reg[3]
+  -------------------------------------------------------------------
+                         required time                          6.672    
+                         arrival time                          -6.666    
+  -------------------------------------------------------------------
+                         slack                                  0.006    
+
+Slack (MET) :             0.009ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[6]_rep__6/D
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.228ns  (logic 1.251ns (38.750%)  route 1.977ns (61.250%))
+  Logic Levels:           11  (CARRY8=2 LUT4=3 LUT5=3 LUT6=3)
+  Clock Path Skew:        -0.085ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.676ns = ( 6.009 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.463ns
+    Clock Pessimism Removal (CPR):    0.703ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.191ns (routing 1.134ns, distribution 1.057ns)
+  Clock Net Delay (Destination): 1.950ns (routing 1.032ns, distribution 0.918ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.191     3.463    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X63Y355        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y355        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.078     3.541 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/Q
+                         net (fo=12, routed)          0.224     3.765    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections__0[2]
+    SLICE_X63Y355        LUT5 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.150     3.915 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17/O
+                         net (fo=5, routed)           0.115     4.030    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17_n_0
+    SLICE_X64Y355        LUT4 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.123     4.153 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1/O
+                         net (fo=1, routed)           0.021     4.174    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1_n_0
+    SLICE_X64Y355        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[5])
+                                                      0.162     4.336 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/d1_resetn_dds1_inferred__0/i__carry/CO[5]
+                         net (fo=35, routed)          0.287     4.623    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/sel_section_reg[10]_0[0]
+    SLICE_X63Y356        LUT6 (Prop_F6LUT_SLICEM_I5_O)
+                                                      0.148     4.771 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]2_carry_i_14/O
+                         net (fo=11, routed)          0.131     4.902    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]2_carry_i_14_n_0
+    SLICE_X62Y356        LUT5 (Prop_G5LUT_SLICEL_I3_O)
+                                                      0.067     4.969 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_18/O
+                         net (fo=8, routed)           0.421     5.390    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/prefetch_section_1_i[7]
+    SLICE_X61Y356        LUT4 (Prop_D6LUT_SLICEM_I2_O)
+                                                      0.051     5.441 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/f_predict_next_section[valid]2_carry_i_9/O
+                         net (fo=1, routed)           0.025     5.466    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/f_predict_next_section[valid]2_carry_i_9_n_0
+    SLICE_X61Y356        CARRY8 (Prop_CARRY8_SLICEM_S[3]_CO[5])
+                                                      0.146     5.612 f  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/f_predict_next_section[valid]2_carry/CO[5]
+                         net (fo=3, routed)           0.147     5.760    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/f_predict_next_section[valid]2
+    SLICE_X61Y354        LUT5 (Prop_A6LUT_SLICEM_I3_O)
+                                                      0.038     5.798 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_16/O
+                         net (fo=2, routed)           0.097     5.895    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_16_n_0
+    SLICE_X61Y352        LUT6 (Prop_G6LUT_SLICEM_I0_O)
+                                                      0.123     6.018 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_10/O
+                         net (fo=10, routed)          0.112     6.129    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/prefetch_valid_2_i
+    SLICE_X61Y353        LUT6 (Prop_G6LUT_SLICEM_I3_O)
+                                                      0.100     6.229 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[6]_i_2/O
+                         net (fo=19, routed)          0.382     6.612    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/prefetch_section_2_i[5]
+    SLICE_X62Y350        LUT4 (Prop_H5LUT_SLICEL_I1_O)
+                                                      0.065     6.677 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[6]_rep__6_i_1/O
+                         net (fo=1, routed)           0.015     6.692    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[6]_rep__6_i_1_n_0
+    SLICE_X62Y350        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[6]_rep__6/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.950     6.009    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/s00_axi_aclk_IBUF_BUFG
+    SLICE_X62Y350        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[6]_rep__6/C
+                         clock pessimism              0.703     6.711    
+                         clock uncertainty           -0.035     6.676    
+    SLICE_X62Y350        FDRE (Setup_HFF2_SLICEL_C_D)
+                                                      0.025     6.701    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[6]_rep__6
+  -------------------------------------------------------------------
+                         required time                          6.701    
+                         arrival time                          -6.692    
+  -------------------------------------------------------------------
+                         slack                                  0.009    
+
+Slack (MET) :             0.018ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg10_set_phase_ch0_reg[22]/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/RAMG/I
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.861ns  (logic 0.081ns (2.831%)  route 2.780ns (97.169%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.363ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.706ns = ( 6.039 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.717ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.445ns (routing 1.134ns, distribution 1.311ns)
+  Clock Net Delay (Destination): 1.980ns (routing 1.032ns, distribution 0.948ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.445     3.717    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X100Y333       FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg10_set_phase_ch0_reg[22]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X100Y333       FDRE (Prop_GFF2_SLICEL_C_Q)
+                                                      0.081     3.798 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg10_set_phase_ch0_reg[22]/Q
+                         net (fo=65, routed)          2.780     6.578    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/DIG
+    SLICE_X46Y243        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/RAMG/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.980     6.039    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/WCLK
+    SLICE_X46Y243        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/RAMG/CLK
+                         clock pessimism              0.648     6.687    
+                         clock uncertainty           -0.035     6.652    
+    SLICE_X46Y243        RAMD64E (Setup_G6LUT_SLICEM_CLK_I)
+                                                     -0.056     6.596    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_0_63_112_118/RAMG
+  -------------------------------------------------------------------
+                         required time                          6.596    
+                         arrival time                          -6.578    
+  -------------------------------------------------------------------
+                         slack                                  0.018    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMA/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMA/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMA/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_A6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMA
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMB/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMB/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMB/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_B6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMB
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMC/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMC/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMC/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_C6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMC
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMD/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMD/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMD/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_D6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMD
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAME/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAME/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAME/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_E6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAME
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMF/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMF/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMF/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_F6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMF
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMG/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMG/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMG/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_G6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMG
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.021ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMH/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        2.886ns  (logic 0.079ns (2.738%)  route 2.807ns (97.262%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.295ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.689ns = ( 6.022 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.632ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.360ns (routing 1.134ns, distribution 1.226ns)
+  Clock Net Delay (Destination): 1.963ns (routing 1.032ns, distribution 0.931ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.360     3.632    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X91Y330        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X91Y330        FDRE (Prop_FFF_SLICEL_C_Q)
+                                                      0.079     3.711 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__18/Q
+                         net (fo=1098, routed)        2.807     6.518    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/ADDRH5
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMH/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.963     6.022    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/WCLK
+    SLICE_X50Y280        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMH/CLK
+                         clock pessimism              0.648     6.670    
+                         clock uncertainty           -0.035     6.635    
+    SLICE_X50Y280        RAMD64E (Setup_H6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.539    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r2_0_63_189_195/RAMH
+  -------------------------------------------------------------------
+                         required time                          6.539    
+                         arrival time                          -6.518    
+  -------------------------------------------------------------------
+                         slack                                  0.021    
+
+Slack (MET) :             0.022ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__1/D
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.233ns  (logic 1.269ns (39.253%)  route 1.964ns (60.747%))
+  Logic Levels:           10  (CARRY8=2 LUT4=3 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.068ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.693ns = ( 6.026 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.463ns
+    Clock Pessimism Removal (CPR):    0.703ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.191ns (routing 1.134ns, distribution 1.057ns)
+  Clock Net Delay (Destination): 1.967ns (routing 1.032ns, distribution 0.935ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.191     3.463    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X63Y355        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y355        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.078     3.541 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/Q
+                         net (fo=12, routed)          0.224     3.765    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections__0[2]
+    SLICE_X63Y355        LUT5 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.150     3.915 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17/O
+                         net (fo=5, routed)           0.115     4.030    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17_n_0
+    SLICE_X64Y355        LUT4 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.123     4.153 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1/O
+                         net (fo=1, routed)           0.021     4.174    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1_n_0
+    SLICE_X64Y355        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[5])
+                                                      0.162     4.336 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/d1_resetn_dds1_inferred__0/i__carry/CO[5]
+                         net (fo=35, routed)          0.245     4.581    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/sel_section_reg[10]_0[0]
+    SLICE_X62Y355        LUT6 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.679 f  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_30/O
+                         net (fo=1, routed)           0.190     4.869    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_30_n_0
+    SLICE_X62Y356        LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.146     5.015 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_22/O
+                         net (fo=14, routed)          0.158     5.173    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_22_n_0
+    SLICE_X62Y355        LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.089     5.262 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_5/O
+                         net (fo=1, routed)           0.331     5.593    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_5_n_0
+    SLICE_X61Y355        CARRY8 (Prop_CARRY8_SLICEM_DI[1]_CO[5])
+                                                      0.158     5.751 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry/CO[5]
+                         net (fo=7, routed)           0.148     5.899    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0
+    SLICE_X61Y354        LUT4 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.089     5.988 f  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_9/O
+                         net (fo=8, routed)           0.216     6.203    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_9_n_0
+    SLICE_X60Y352        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.123     6.326 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[8]_i_2/O
+                         net (fo=10, routed)          0.124     6.450    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/prefetch_section_2_i[7]
+    SLICE_X61Y352        LUT4 (Prop_A6LUT_SLICEM_I1_O)
+                                                      0.053     6.503 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[8]_rep__1_i_1/O
+                         net (fo=1, routed)           0.193     6.696    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[8]_rep__1_i_1_n_0
+    SLICE_X61Y352        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__1/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.967     6.026    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/s00_axi_aclk_IBUF_BUFG
+    SLICE_X61Y352        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__1/C
+                         clock pessimism              0.703     6.728    
+                         clock uncertainty           -0.035     6.693    
+    SLICE_X61Y352        FDRE (Setup_GFF_SLICEM_C_D)
+                                                      0.025     6.718    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__1
+  -------------------------------------------------------------------
+                         required time                          6.718    
+                         arrival time                          -6.696    
+  -------------------------------------------------------------------
+                         slack                                  0.022    
+
+Slack (MET) :             0.023ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__5/D
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.242ns  (logic 1.339ns (41.297%)  route 1.903ns (58.703%))
+  Logic Levels:           10  (CARRY8=2 LUT4=3 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.057ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.704ns = ( 6.037 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.463ns
+    Clock Pessimism Removal (CPR):    0.702ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.191ns (routing 1.134ns, distribution 1.057ns)
+  Clock Net Delay (Destination): 1.978ns (routing 1.032ns, distribution 0.946ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.191     3.463    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X63Y355        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y355        FDRE (Prop_BFF_SLICEM_C_Q)
+                                                      0.078     3.541 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections_reg[2]/Q
+                         net (fo=12, routed)          0.224     3.765    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/nr_sections__0[2]
+    SLICE_X63Y355        LUT5 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.150     3.915 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17/O
+                         net (fo=5, routed)           0.115     4.030    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_17_n_0
+    SLICE_X64Y355        LUT4 (Prop_C6LUT_SLICEM_I2_O)
+                                                      0.123     4.153 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1/O
+                         net (fo=1, routed)           0.021     4.174    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/i__carry_i_10__1_n_0
+    SLICE_X64Y355        CARRY8 (Prop_CARRY8_SLICEM_S[2]_CO[5])
+                                                      0.162     4.336 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/d1_resetn_dds1_inferred__0/i__carry/CO[5]
+                         net (fo=35, routed)          0.245     4.581    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/sel_section_reg[10]_0[0]
+    SLICE_X62Y355        LUT6 (Prop_B6LUT_SLICEL_I2_O)
+                                                      0.098     4.679 f  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_30/O
+                         net (fo=1, routed)           0.190     4.869    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_30_n_0
+    SLICE_X62Y356        LUT6 (Prop_C6LUT_SLICEL_I5_O)
+                                                      0.146     5.015 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_22/O
+                         net (fo=14, routed)          0.158     5.173    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_22_n_0
+    SLICE_X62Y355        LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.089     5.262 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_5/O
+                         net (fo=1, routed)           0.331     5.593    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry_i_5_n_0
+    SLICE_X61Y355        CARRY8 (Prop_CARRY8_SLICEM_DI[1]_CO[5])
+                                                      0.158     5.751 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0_carry/CO[5]
+                         net (fo=7, routed)           0.148     5.899    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/v_result[valid]0
+    SLICE_X61Y354        LUT4 (Prop_B6LUT_SLICEM_I1_O)
+                                                      0.089     5.988 f  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_9/O
+                         net (fo=8, routed)           0.216     6.203    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[9]_i_9_n_0
+    SLICE_X60Y352        LUT6 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.123     6.326 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_control_unit_inst/fetch_addr_q[8]_i_2/O
+                         net (fo=10, routed)          0.104     6.431    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/prefetch_section_2_i[7]
+    SLICE_X60Y353        LUT4 (Prop_F6LUT_SLICEL_I1_O)
+                                                      0.123     6.554 r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[8]_rep__5_i_1/O
+                         net (fo=1, routed)           0.152     6.706    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q[8]_rep__5_i_1_n_0
+    SLICE_X59Y353        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__5/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.978     6.037    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/s00_axi_aclk_IBUF_BUFG
+    SLICE_X59Y353        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__5/C
+                         clock pessimism              0.702     6.739    
+                         clock uncertainty           -0.035     6.704    
+    SLICE_X59Y353        FDRE (Setup_EFF2_SLICEL_C_D)
+                                                      0.025     6.729    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/fetch_addr_q_reg[8]_rep__5
+  -------------------------------------------------------------------
+                         required time                          6.729    
+                         arrival time                          -6.706    
+  -------------------------------------------------------------------
+                         slack                                  0.023    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMA/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMA/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMA/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_A6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMA
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMB/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMB/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMB/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_B6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMB
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMC/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMC/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMC/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_C6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMC
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMD/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMD/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMD/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_D6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMD
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAME/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAME/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAME/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_E6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAME
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+Slack (MET) :             0.026ns  (required time - arrival time)
+  Source:                 fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+                            (rising edge-triggered cell FDRE clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Destination:            fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMF/WADR5
+                            (rising edge-triggered cell RAMD64E clocked by s00_axi_aclk  {rise@0.000ns fall@1.666ns period=3.333ns})
+  Path Group:             s00_axi_aclk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (s00_axi_aclk rise@3.333ns - s00_axi_aclk rise@0.000ns)
+  Data Path Delay:        3.021ns  (logic 0.076ns (2.516%)  route 2.945ns (97.484%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.155ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.684ns = ( 6.017 - 3.333 ) 
+    Source Clock Delay      (SCD):    3.487ns
+    Clock Pessimism Removal (CPR):    0.648ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.215ns (routing 1.134ns, distribution 1.081ns)
+  Clock Net Delay (Destination): 1.958ns (routing 1.032ns, distribution 0.926ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock s00_axi_aclk rise edge)
+                                                      0.000     0.000 r  
+    E4                                                0.000     0.000 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     0.000    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      1.040     1.040 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     1.040    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     1.040 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.204     1.244    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.028     1.272 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       2.215     3.487    fpga_pulse_generator_v1_0_S00_AXI_inst/s00_axi_aclk_IBUF_BUFG
+    SLICE_X56Y306        FDRE                                         r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y306        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.076     3.563 r  fpga_pulse_generator_v1_0_S00_AXI_inst/slv_reg2_write_sel_section_reg[5]_rep__5/Q
+                         net (fo=1152, routed)        2.945     6.508    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/ADDRH5
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMF/WADR5
+  -------------------------------------------------------------------    -------------------
+
+                         (clock s00_axi_aclk rise edge)
+                                                      3.333     3.333 r  
+    E4                                                0.000     3.333 r  s00_axi_aclk (IN)
+                         net (fo=0)                   0.000     3.333    s00_axi_aclk_IBUF_inst/I
+    E4                   INBUF (Prop_INBUF_HDIOB_M_PAD_O)
+                                                      0.533     3.866 r  s00_axi_aclk_IBUF_inst/INBUF_INST/O
+                         net (fo=1, routed)           0.000     3.866    s00_axi_aclk_IBUF_inst/OUT
+    E4                   IBUFCTRL (Prop_IBUFCTRL_HDIOB_M_I_O)
+                                                      0.000     3.866 r  s00_axi_aclk_IBUF_inst/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.169     4.035    s00_axi_aclk_IBUF
+    BUFGCE_HDIO_X2Y2     BUFGCE (Prop_BUFCE_BUFGCE_HDIO_I_O)
+                                                      0.024     4.059 r  s00_axi_aclk_IBUF_BUFG_inst/O
+    X1Y4 (CLOCK_ROOT)    net (fo=33938, routed)       1.958     6.017    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/WCLK
+    SLICE_X53Y201        RAMD64E                                      r  fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMF/CLK
+                         clock pessimism              0.648     6.665    
+                         clock uncertainty           -0.035     6.630    
+    SLICE_X53Y201        RAMD64E (Setup_F6LUT_SLICEM_CLK_WADR5)
+                                                     -0.096     6.534    fpga_pulse_generator_v1_0_S00_AXI_inst/fpga_pulse_gen_top_inst/fpga_pulse_gen_inst/inst_fpga_pulse_gen_mem/ram_reg_r1_1472_1535_259_265/RAMF
+  -------------------------------------------------------------------
+                         required time                          6.534    
+                         arrival time                          -6.508    
+  -------------------------------------------------------------------
+                         slack                                  0.026    
+
+
+
+
